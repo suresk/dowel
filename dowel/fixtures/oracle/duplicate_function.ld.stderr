@@ -1,0 +1,2 @@
+ld: dupf2.o: in function `twice':
+dupf2.c:(.text+0x0): multiple definition of `twice'; dupf1.o:dupf1.c:(.text+0x0): first defined here

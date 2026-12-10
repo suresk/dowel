@@ -1,0 +1,2 @@
+far.o: in function `main':
+(.text+0x1): relocation truncated to fit: R_X86_64_32 against symbol `far' defined in *ABS* section in /tmp/far

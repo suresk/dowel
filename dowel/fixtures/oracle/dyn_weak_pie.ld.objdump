@@ -1,0 +1,68 @@
+
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000:	50                   	push   %rax
+    1001:	58                   	pop    %rax
+    1002:	c3                   	ret
+
+Disassembly of section .plt:
+
+0000000000001010 <__libc_start_main@plt-0x10>:
+    1010:	ff 35 da 2f 00 00    	push   0x2fda(%rip)        # 3ff0 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1016:	ff 25 dc 2f 00 00    	jmp    *0x2fdc(%rip)        # 3ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
+    101c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000001020 <__libc_start_main@plt>:
+    1020:	ff 25 da 2f 00 00    	jmp    *0x2fda(%rip)        # 4000 <__libc_start_main>
+    1026:	68 00 00 00 00       	push   $0x0
+    102b:	e9 e0 ff ff ff       	jmp    1010 <_init+0x10>
+
+Disassembly of section .text:
+
+0000000000001030 <main>:
+    1030:	55                   	push   %rbp
+    1031:	48 63 ef             	movslq %edi,%rbp
+    1034:	bf 08 00 00 00       	mov    $0x8,%edi
+    1039:	53                   	push   %rbx
+    103a:	48 83 ec 08          	sub    $0x8,%rsp
+    103e:	ff 15 94 2f 00 00    	call   *0x2f94(%rip)        # 3fd8 <malloc>
+    1044:	48 89 c3             	mov    %rax,%rbx
+    1047:	48 8d 05 e2 2d 00 00 	lea    0x2de2(%rip),%rax        # 3e30 <names>
+    104e:	48 8b 34 e8          	mov    (%rax,%rbp,8),%rsi
+    1052:	48 89 df             	mov    %rbx,%rdi
+    1055:	ff 15 6d 2f 00 00    	call   *0x2f6d(%rip)        # 3fc8 <strcpy>
+    105b:	48 89 df             	mov    %rbx,%rdi
+    105e:	ff 15 6c 2f 00 00    	call   *0x2f6c(%rip)        # 3fd0 <puts>
+    1064:	48 89 df             	mov    %rbx,%rdi
+    1067:	ff 15 73 2f 00 00    	call   *0x2f73(%rip)        # 3fe0 <free>
+    106d:	48 83 c4 08          	add    $0x8,%rsp
+    1071:	b8 04 00 00 00       	mov    $0x4,%eax
+    1076:	5b                   	pop    %rbx
+    1077:	5d                   	pop    %rbp
+    1078:	c3                   	ret
+
+0000000000001079 <_start>:
+    1079:	48 31 ed             	xor    %rbp,%rbp
+    107c:	48 89 e7             	mov    %rsp,%rdi
+    107f:	48 8d 35 c2 2d 00 00 	lea    0x2dc2(%rip),%rsi        # 3e48 <_DYNAMIC>
+    1086:	48 83 e4 f0          	and    $0xfffffffffffffff0,%rsp
+    108a:	e8 01 00 00 00       	call   1090 <_start_c>
+    108f:	90                   	nop
+
+0000000000001090 <_start_c>:
+    1090:	8b 37                	mov    (%rdi),%esi
+    1092:	48 8d 57 08          	lea    0x8(%rdi),%rdx
+    1096:	4c 8d 05 16 00 00 00 	lea    0x16(%rip),%r8        # 10b3 <_fini>
+    109d:	45 31 c9             	xor    %r9d,%r9d
+    10a0:	48 8d 0d 59 ff ff ff 	lea    -0xa7(%rip),%rcx        # 1000 <_init>
+    10a7:	48 8d 3d 82 ff ff ff 	lea    -0x7e(%rip),%rdi        # 1030 <main>
+    10ae:	e9 6d ff ff ff       	jmp    1020 <__libc_start_main@plt>
+
+Disassembly of section .fini:
+
+00000000000010b3 <_fini>:
+    10b3:	50                   	push   %rax
+    10b4:	58                   	pop    %rax
+    10b5:	c3                   	ret

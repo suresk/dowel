@@ -1,0 +1,151 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x401079
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          15160 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         9
+  Size of section headers:           64 (bytes)
+  Number of section headers:         30
+  Section header string table index: 29
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .interp           PROGBITS        0000000000400238 000238 000019 00   A  0   0  1
+  [ 2] .hash             HASH            0000000000400258 000258 000034 04   A  4   0  8
+  [ 3] .gnu.hash         GNU_HASH        0000000000400290 000290 000028 00   A  4   0  8
+  [ 4] .dynsym           DYNSYM          00000000004002b8 0002b8 0000c0 18   A  5   1  8
+  [ 5] .dynstr           STRTAB          0000000000400378 000378 00005a 00   A  0   0  1
+  [ 6] .rela.dyn         RELA            00000000004003d8 0003d8 000060 18   A  4   0  8
+  [ 7] .rela.plt         RELA            0000000000400438 000438 000018 18  AI  4  16  8
+  [ 8] .init             PROGBITS        0000000000401000 001000 000003 00  AX  0   0  1
+  [ 9] .plt              PROGBITS        0000000000401010 001010 000020 10  AX  0   0 16
+  [10] .text             PROGBITS        0000000000401030 001030 000083 00  AX  0   0 16
+  [11] .fini             PROGBITS        00000000004010b3 0010b3 000003 00  AX  0   0  1
+  [12] .rodata           PROGBITS        0000000000402000 002000 000006 01 AMS  0   0  1
+  [13] .eh_frame         PROGBITS        0000000000402008 002008 000068 00   A  0   0  8
+  [14] .data.rel.ro      PROGBITS        0000000000403e10 002e10 000018 00  WA  0   0 16
+  [15] .dynamic          DYNAMIC         0000000000403e28 002e28 000190 10  WA  5   0  8
+  [16] .got              PROGBITS        0000000000403fb8 002fb8 000040 08  WA  0   0  8
+  [17] .comment          PROGBITS        0000000000000000 002ff8 000046 01  MS  0   0  1
+  [18] .debug_aranges    PROGBITS        0000000000000000 003040 0000b0 00      0   0 16
+  [19] .debug_info       PROGBITS        0000000000000000 0030f0 0001a0 00      0   0  1
+  [20] .debug_abbrev     PROGBITS        0000000000000000 003290 00010e 00      0   0  1
+  [21] .debug_line       PROGBITS        0000000000000000 00339e 000118 00      0   0  1
+  [22] .debug_frame      PROGBITS        0000000000000000 0034b8 000030 00      0   0  8
+  [23] .debug_str        PROGBITS        0000000000000000 0034e8 0001b1 01  MS  0   0  1
+  [24] .debug_line_str   PROGBITS        0000000000000000 003699 000048 01  MS  0   0  1
+  [25] .debug_loclists   PROGBITS        0000000000000000 0036e1 00006f 00      0   0  1
+  [26] .debug_rnglists   PROGBITS        0000000000000000 003750 000059 00      0   0  1
+  [27] .symtab           SYMTAB          0000000000000000 0037b0 0001e0 18     28   7  8
+  [28] .strtab           STRTAB          0000000000000000 003990 00008f 00      0   0  1
+  [29] .shstrtab         STRTAB          0000000000000000 003a1f 000116 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000400040 0x0000000000400040 0x0001f8 0x0001f8 R   0x8
+  INTERP         0x000238 0x0000000000400238 0x0000000000400238 0x000019 0x000019 R   0x1
+      [Requesting program interpreter: /lib/ld-musl-x86_64.so.1]
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x000450 0x000450 R   0x1000
+  LOAD           0x001000 0x0000000000401000 0x0000000000401000 0x0000b6 0x0000b6 R E 0x1000
+  LOAD           0x002000 0x0000000000402000 0x0000000000402000 0x000070 0x000070 R   0x1000
+  LOAD           0x002e10 0x0000000000403e10 0x0000000000403e10 0x0001e8 0x0001e8 RW  0x1000
+  DYNAMIC        0x002e28 0x0000000000403e28 0x0000000000403e28 0x000190 0x000190 RW  0x8
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x002e10 0x0000000000403e10 0x0000000000403e10 0x0001e8 0x0001f0 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .interp .hash .gnu.hash .dynsym .dynstr .rela.dyn .rela.plt 
+   03     .init .plt .text .fini 
+   04     .rodata .eh_frame 
+   05     .data.rel.ro .dynamic .got 
+   06     .dynamic 
+   07     
+   08     .data.rel.ro .dynamic .got 
+
+Dynamic section at offset 0x2e28 contains 20 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [/usr/lib/x86_64-linux-musl/libc.so]
+ 0x000000000000000c (INIT)               0x401000
+ 0x000000000000000d (FINI)               0x4010b3
+ 0x0000000000000004 (HASH)               0x400258
+ 0x000000006ffffef5 (GNU_HASH)           0x400290
+ 0x0000000000000005 (STRTAB)             0x400378
+ 0x0000000000000006 (SYMTAB)             0x4002b8
+ 0x000000000000000a (STRSZ)              90 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x403fb8
+ 0x0000000000000002 (PLTRELSZ)           24 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x400438
+ 0x0000000000000007 (RELA)               0x4003d8
+ 0x0000000000000008 (RELASZ)             96 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW
+ 0x0000000000000000 (NULL)               0x0
+
+Relocation section '.rela.dyn' at offset 0x3d8 contains 4 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000403fd8  0000000100000006 R_X86_64_GLOB_DAT      0000000000000000 strcpy + 0
+0000000000403fe0  0000000200000006 R_X86_64_GLOB_DAT      0000000000000000 puts + 0
+0000000000403fe8  0000000300000006 R_X86_64_GLOB_DAT      0000000000000000 malloc + 0
+0000000000403ff0  0000000500000006 R_X86_64_GLOB_DAT      0000000000000000 free + 0
+
+Relocation section '.rela.plt' at offset 0x438 contains 1 entry:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000403fd0  0000000400000007 R_X86_64_JUMP_SLOT     0000000000000000 __libc_start_main + 0
+
+Symbol table '.dynsym' contains 8 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strcpy
+     2: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND puts
+     3: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND malloc
+     4: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __libc_start_main
+     5: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND free
+     6: 0000000000401000     1 FUNC    GLOBAL DEFAULT    8 _init
+     7: 00000000004010b3     1 FUNC    GLOBAL DEFAULT   11 _fini
+
+Symbol table '.symtab' contains 20 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crt1.c
+     2: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS dyn_weak.c
+     3: 0000000000403e10    24 OBJECT  LOCAL  DEFAULT   14 names
+     4: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS 
+     5: 0000000000403e28     0 OBJECT  LOCAL  DEFAULT   15 _DYNAMIC
+     6: 0000000000403fb8     0 OBJECT  LOCAL  DEFAULT   16 _GLOBAL_OFFSET_TABLE_
+     7: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strcpy
+     8: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND puts
+     9: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND malloc
+    10: 0000000000401000     1 FUNC    GLOBAL DEFAULT    8 _init
+    11: 0000000000401079     0 NOTYPE  GLOBAL DEFAULT   10 _start
+    12: 0000000000401090    35 FUNC    GLOBAL DEFAULT   10 _start_c
+    13: 0000000000404000     0 NOTYPE  GLOBAL DEFAULT   16 __bss_start
+    14: 0000000000401030    73 FUNC    GLOBAL DEFAULT   10 main
+    15: 00000000004010b3     1 FUNC    GLOBAL DEFAULT   11 _fini
+    16: 0000000000404000     0 NOTYPE  GLOBAL DEFAULT   16 _edata
+    17: 0000000000404000     0 NOTYPE  GLOBAL DEFAULT   16 _end
+    18: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __libc_start_main
+    19: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND free

@@ -1,0 +1,75 @@
+
+
+Disassembly of section .text:
+
+0000000000001000 <main>:
+    1000:	48 83 ec 18          	sub    $0x18,%rsp
+    1004:	ba 0d 00 00 00       	mov    $0xd,%edx
+    1009:	bf 01 00 00 00       	mov    $0x1,%edi
+    100e:	48 8d 35 eb 0f 00 00 	lea    0xfeb(%rip),%rsi        # 2000 <other+0xf50>
+    1015:	e8 6a 00 00 00       	call   1084 <sys_write>
+    101a:	ba 06 00 00 00       	mov    $0x6,%edx
+    101f:	bf 01 00 00 00       	mov    $0x1,%edi
+    1024:	48 8d 35 dc 0f 00 00 	lea    0xfdc(%rip),%rsi        # 2007 <other+0xf57>
+    102b:	e8 54 00 00 00       	call   1084 <sys_write>
+    1030:	ba 34 00 00 00       	mov    $0x34,%edx
+    1035:	bf 01 00 00 00       	mov    $0x1,%edi
+    103a:	48 8d 35 cf 0f 00 00 	lea    0xfcf(%rip),%rsi        # 2010 <other+0xf60>
+    1041:	e8 3e 00 00 00       	call   1084 <sys_write>
+    1046:	f2 0f 10 05 b2 2f 00 	movsd  0x2fb2(%rip),%xmm0        # 4000 <input>
+    104d:	00 
+    104e:	f2 0f 11 44 24 08    	movsd  %xmm0,0x8(%rsp)
+    1054:	e8 57 00 00 00       	call   10b0 <other>
+    1059:	f2 0f 10 44 24 08    	movsd  0x8(%rsp),%xmm0
+    105f:	f2 0f 59 05 e1 0f 00 	mulsd  0xfe1(%rip),%xmm0        # 2048 <other+0xf98>
+    1066:	00 
+    1067:	48 83 c4 18          	add    $0x18,%rsp
+    106b:	89 c2                	mov    %eax,%edx
+    106d:	f2 0f 2c c0          	cvttsd2si %xmm0,%eax
+    1071:	01 d0                	add    %edx,%eax
+    1073:	c3                   	ret
+
+0000000000001074 <_start>:
+    1074:	31 ed                	xor    %ebp,%ebp
+    1076:	e8 85 ff ff ff       	call   1000 <main>
+    107b:	89 c7                	mov    %eax,%edi
+    107d:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    1082:	0f 05                	syscall
+
+0000000000001084 <sys_write>:
+    1084:	b8 01 00 00 00       	mov    $0x1,%eax
+    1089:	0f 05                	syscall
+    108b:	c3                   	ret
+
+000000000000108c <sys_exit>:
+    108c:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    1091:	0f 05                	syscall
+    1093:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    109a:	00 00 00 
+    109d:	0f 1f 00             	nopl   (%rax)
+
+00000000000010a0 <scaled>:
+    10a0:	f2 0f 59 05 a0 0f 00 	mulsd  0xfa0(%rip),%xmm0        # 2048 <other+0xf98>
+    10a7:	00 
+    10a8:	f2 0f 2c c0          	cvttsd2si %xmm0,%eax
+    10ac:	c3                   	ret
+    10ad:	0f 1f 00             	nopl   (%rax)
+
+00000000000010b0 <other>:
+    10b0:	48 83 ec 18          	sub    $0x18,%rsp
+    10b4:	ba 0d 00 00 00       	mov    $0xd,%edx
+    10b9:	bf 01 00 00 00       	mov    $0x1,%edi
+    10be:	48 8d 35 3b 0f 00 00 	lea    0xf3b(%rip),%rsi        # 2000 <other+0xf50>
+    10c5:	f2 0f 11 44 24 08    	movsd  %xmm0,0x8(%rsp)
+    10cb:	e8 b4 ff ff ff       	call   1084 <sys_write>
+    10d0:	ba 34 00 00 00       	mov    $0x34,%edx
+    10d5:	bf 01 00 00 00       	mov    $0x1,%edi
+    10da:	48 8d 35 2f 0f 00 00 	lea    0xf2f(%rip),%rsi        # 2010 <other+0xf60>
+    10e1:	e8 9e ff ff ff       	call   1084 <sys_write>
+    10e6:	f2 0f 10 44 24 08    	movsd  0x8(%rsp),%xmm0
+    10ec:	f2 0f 59 05 54 0f 00 	mulsd  0xf54(%rip),%xmm0        # 2048 <other+0xf98>
+    10f3:	00 
+    10f4:	48 83 c4 18          	add    $0x18,%rsp
+    10f8:	f2 0f 2c c0          	cvttsd2si %xmm0,%eax
+    10fc:	83 c0 01             	add    $0x1,%eax
+    10ff:	c3                   	ret

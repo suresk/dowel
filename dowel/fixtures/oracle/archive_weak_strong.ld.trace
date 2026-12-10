@@ -1,0 +1,5 @@
+start.o
+weak_main.o
+libweak.a
+(libweak.a)weak_b.o
+(libweak.a)weak_a.o

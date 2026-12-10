@@ -1,0 +1,40 @@
+# Chapter 21: programs linked as static position-independent executables, the
+# way musl-gcc -static-pie links them. Kept apart from programs.txt, as
+# programs_gc.txt is. Same format as programs.txt.
+answer_pie: -static -pie --no-dynamic-linker -ztext start.o answer.o
+hello_pie: -static -pie --no-dynamic-linker -ztext start.o hello.o
+main_lib_pie: -static -pie --no-dynamic-linker -ztext start.o main.o lib.o
+main_lib_nopic_pie: -static -pie --no-dynamic-linker -ztext start.o main.nopic.o lib.nopic.o
+data_pie: -static -pie --no-dynamic-linker -ztext start.o data.o
+data_nopic_pie: -static -pie --no-dynamic-linker -ztext start.o data.nopic.o
+weak_only_pie: -static -pie --no-dynamic-linker -ztext start.o weak_default.o
+undef_weak_pie: -static -pie --no-dynamic-linker -ztext start.o undef_weak.o
+common_pie: -static -pie --no-dynamic-linker -ztext start.o common1.common.o common2.common.o
+extern_clang_pie: -static -pie --no-dynamic-linker -ztext start.o extern_data.clang.o lib.o
+extern_noplt_pie: -static -pie --no-dynamic-linker -ztext start.o extern_data.noplt.o lib.o
+hello_clang_pie: -static -pie --no-dynamic-linker -ztext start.o hello.clang.o
+got_pie: -static -pie --no-dynamic-linker -ztext start.o got.o
+got_norelax_pie: -static -pie --no-dynamic-linker -ztext start.o got_norelax.o
+merge_pie: -static -pie --no-dynamic-linker -ztext start.o merge1.o merge2.o
+cet_pie: -static -pie --no-dynamic-linker -ztext start_cet.o cet_main.cet.o cet_lib.cet.o
+comdat_pie: -static -pie --no-dynamic-linker -ztext start.o comdat1.o comdat2.o
+build_id_pie: --build-id -static -pie --no-dynamic-linker -ztext start.o hello.o
+archive_pie: -static -pie --no-dynamic-linker -ztext start.o use_math.o libmath.a
+archive_weak_pie: -static -pie --no-dynamic-linker -ztext start.o use_weak.o libmath.a
+startup_pie: -static -pie --no-dynamic-linker -ztext mini_crt1.o mini_crti.o init_part.o ctors.o ctors2.o mini_crtn.o
+start_stop_pie: -static -pie --no-dynamic-linker -ztext mini_crt1.o mini_crti.o items1.o items2.o mini_crtn.o
+linker_symbols_pie: -static -pie --no-dynamic-linker -ztext mini_crt1.o mini_crti.o linker_symbols.o mini_crtn.o
+got_addend_pie: -static -pie --no-dynamic-linker -ztext start.o got_addend.o
+tls_pie: -static -pie --no-dynamic-linker -ztext start_tls.o tls_main.o tls_lib.o
+tls_pic_pie: -static -pie --no-dynamic-linker -ztext start_tls.o tls_main.pic.o tls_lib.pic.o
+tls_noplt_pie: -static -pie --no-dynamic-linker -ztext start_tls.o tls_main.noplt.o tls_lib.noplt.o
+tls_clang_pie: -static -pie --no-dynamic-linker -ztext start_tls.o tls_main.clang.o tls_lib.o
+tls_clang_pic_pie: -static -pie --no-dynamic-linker -ztext start_tls.o tls_main.clang.pic.o tls_lib.pic.o
+tls_align_pie: -static -pie --no-dynamic-linker -ztext start_tls.o tls_align.o
+gc_none_pie: -static -pie --no-dynamic-linker -ztext mini_crt1.o mini_crti.o gc_main.o gc_lib.o mini_crtn.o
+eh_merge_pie: -static -pie --no-dynamic-linker -ztext start.o answer.o lib.o
+archive_weak_strong_pie: -static -pie --no-dynamic-linker -ztext start.o weak_main.o libweak.a
+oldctors_pie: -static -pie --no-dynamic-linker -ztext mini_crt1.o mini_crti.o oldctors.o mini_crtn.o
+data_unaligned_pie: -static -pie --no-dynamic-linker -ztext start.o two8.o
+relro_order_pie: -static -pie --no-dynamic-linker -ztext mini_crt1.o mini_crti.o relro_global.o relro_local.o mini_crtn.o
+far_pie: -static -pie --no-dynamic-linker -ztext start.o far.o far_def.o

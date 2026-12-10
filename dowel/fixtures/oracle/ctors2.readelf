@@ -1,0 +1,91 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          1016 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         22
+  Section header string table index: 21
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000000000 000040 000000 00  AX  0   0  1
+  [ 2] .data             PROGBITS        0000000000000000 000040 000000 00  WA  0   0  1
+  [ 3] .bss              NOBITS          0000000000000000 000040 000000 00  WA  0   0  1
+  [ 4] .text.startup     PROGBITS        0000000000000000 000040 00001a 00  AX  0   0 16
+  [ 5] .rela.text.startup RELA            0000000000000000 000240 000030 18   I 19   4  8
+  [ 6] .init_array.00150 INIT_ARRAY      0000000000000000 000060 000008 08  WA  0   0  8
+  [ 7] .rela.init_array.00150 RELA            0000000000000000 000270 000018 18   I 19   6  8
+  [ 8] .init_array       INIT_ARRAY      0000000000000000 000068 000008 08  WA  0   0  8
+  [ 9] .rela.init_array  RELA            0000000000000000 000288 000018 18   I 19   8  8
+  [10] .rodata.str1.1    PROGBITS        0000000000000000 000070 000002 01 AMS  0   0  1
+  [11] .text.exit        PROGBITS        0000000000000000 000080 000016 00  AX  0   0 16
+  [12] .rela.text.exit   RELA            0000000000000000 0002a0 000030 18   I 19  11  8
+  [13] .fini_array.00101 FINI_ARRAY      0000000000000000 000098 000008 08  WA  0   0  8
+  [14] .rela.fini_array.00101 RELA            0000000000000000 0002d0 000018 18   I 19  13  8
+  [15] .comment          PROGBITS        0000000000000000 0000a0 000028 01  MS  0   0  1
+  [16] .note.GNU-stack   PROGBITS        0000000000000000 0000c8 000000 00      0   0  1
+  [17] .eh_frame         PROGBITS        0000000000000000 0000c8 000058 00   A  0   0  8
+  [18] .rela.eh_frame    RELA            0000000000000000 0002e8 000048 18   I 19  17  8
+  [19] .symtab           SYMTAB          0000000000000000 000120 0000f0 18     20   8  8
+  [20] .strtab           STRTAB          0000000000000000 000210 00002f 00      0   0  1
+  [21] .shstrtab         STRTAB          0000000000000000 000330 0000c5 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)
+
+Relocation section '.rela.text.startup' at offset 0x240 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000006  0000000800000004 R_X86_64_PLT32         0000000000000000 note - 4
+0000000000000016  0000000800000004 R_X86_64_PLT32         0000000000000000 note - 4
+
+Relocation section '.rela.init_array.00150' at offset 0x270 contains 1 entry:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000000  0000000200000001 R_X86_64_64            0000000000000000 .text.startup + 0
+
+Relocation section '.rela.init_array' at offset 0x288 contains 1 entry:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000000  0000000200000001 R_X86_64_64            0000000000000000 .text.startup + 10
+
+Relocation section '.rela.text.exit' at offset 0x2a0 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000008  0000000700000002 R_X86_64_PC32          0000000000000000 .LC0 - 4
+0000000000000012  0000000900000004 R_X86_64_PLT32         0000000000000000 sys_write - 4
+
+Relocation section '.rela.fini_array.00101' at offset 0x2d0 contains 1 entry:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000000  0000000500000001 R_X86_64_64            0000000000000000 .text.exit + 0
+
+Relocation section '.rela.eh_frame' at offset 0x2e8 contains 3 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000020  0000000200000002 R_X86_64_PC32          0000000000000000 .text.startup + 0
+0000000000000034  0000000200000002 R_X86_64_PC32          0000000000000000 .text.startup + 10
+0000000000000048  0000000500000002 R_X86_64_PC32          0000000000000000 .text.exit + 0
+
+Symbol table '.symtab' contains 10 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS ctors2.c
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .text.startup
+     3: 0000000000000000    10 FUNC    LOCAL  DEFAULT    4 c150
+     4: 0000000000000010    10 FUNC    LOCAL  DEFAULT    4 plain2
+     5: 0000000000000000     0 SECTION LOCAL  DEFAULT   11 .text.exit
+     6: 0000000000000000    22 FUNC    LOCAL  DEFAULT   11 d101
+     7: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT   10 .LC0
+     8: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND note
+     9: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND sys_write

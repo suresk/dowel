@@ -1,0 +1,9 @@
+ 0f be 05 ea ef ff ff c3 31 ed e8 e1 ff ff ff 48
+ 8d 1d da 1f 00 00 4c 8d 25 d3 1f 00 00 e8 45 00
+ 00 00 48 8d 1d c7 1f 00 00 4c 8d 25 c0 1f 00 00
+ e8 32 00 00 00 e8 c6 ff ff ff 41 89 c5 4c 8d 25
+ ac 1f 00 00 48 8d 1d a5 1f 00 00 4c 39 e3 74 08
+ 48 83 eb 08 ff 13 eb f3 e8 2f 00 00 00 44 89 ef
+ b8 3c 00 00 00 0f 05 48 83 ec 08 4c 39 e3 74 08
+ ff 13 48 83 c3 08 eb f3 48 83 c4 08 c3 b8 01 00
+ 00 00 0f 05 c3 b8 3c 00 00 00 0f 05

@@ -1,0 +1,49 @@
+
+
+Disassembly of section .text:
+
+0000000000001000 <main>:
+    1000:	48 8b 05 19 30 00 00 	mov    0x3019(%rip),%rax        # 4020 <pointers>
+    1007:	53                   	push   %rbx
+    1008:	c6 05 30 50 00 00 01 	movb   $0x1,0x5030(%rip)        # 603f <buffer+0x1fff>
+    100f:	8b 38                	mov    (%rax),%edi
+    1011:	ff 15 f9 2f 00 00    	call   *0x2ff9(%rip)        # 4010 <ops>
+    1017:	89 c3                	mov    %eax,%ebx
+    1019:	48 8b 05 08 30 00 00 	mov    0x3008(%rip),%rax        # 4028 <pointers+0x8>
+    1020:	8b 38                	mov    (%rax),%edi
+    1022:	ff 15 f0 2f 00 00    	call   *0x2ff0(%rip)        # 4018 <ops+0x8>
+    1028:	0f be 15 10 50 00 00 	movsbl 0x5010(%rip),%edx        # 603f <buffer+0x1fff>
+    102f:	01 d8                	add    %ebx,%eax
+    1031:	5b                   	pop    %rbx
+    1032:	01 d0                	add    %edx,%eax
+    1034:	c3                   	ret
+
+0000000000001035 <_start>:
+    1035:	31 ed                	xor    %ebp,%ebp
+    1037:	e8 c4 ff ff ff       	call   1000 <main>
+    103c:	89 c7                	mov    %eax,%edi
+    103e:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    1043:	0f 05                	syscall
+
+0000000000001045 <sys_write>:
+    1045:	b8 01 00 00 00       	mov    $0x1,%eax
+    104a:	0f 05                	syscall
+    104c:	c3                   	ret
+
+000000000000104d <sys_exit>:
+    104d:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    1052:	0f 05                	syscall
+    1054:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    105b:	00 00 00 
+    105e:	66 90                	xchg   %ax,%ax
+
+0000000000001060 <twice>:
+    1060:	8d 04 3f             	lea    (%rdi,%rdi,1),%eax
+    1063:	c3                   	ret
+    1064:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    106b:	00 00 00 00 
+    106f:	90                   	nop
+
+0000000000001070 <thrice>:
+    1070:	8d 04 7f             	lea    (%rdi,%rdi,2),%eax
+    1073:	c3                   	ret

@@ -1,0 +1,56 @@
+
+
+Disassembly of section .text:
+
+0000000000401000 <main>:
+  401000:	53                   	push   %rbx
+  401001:	be 04 00 00 00       	mov    $0x4,%esi
+  401006:	bf 10 30 40 00       	mov    $0x403010,%edi
+  40100b:	48 63 05 ee 1f 00 00 	movslq 0x1fee(%rip),%rax        # 403000 <which>
+  401012:	8b 1c 85 10 30 40 00 	mov    0x403010(,%rax,4),%ebx
+  401019:	e8 42 00 00 00       	call   401060 <sum>
+  40101e:	01 d8                	add    %ebx,%eax
+  401020:	5b                   	pop    %rbx
+  401021:	c3                   	ret
+
+0000000000401022 <_start>:
+  401022:	31 ed                	xor    %ebp,%ebp
+  401024:	e8 d7 ff ff ff       	call   401000 <main>
+  401029:	89 c7                	mov    %eax,%edi
+  40102b:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401030:	0f 05                	syscall
+
+0000000000401032 <sys_write>:
+  401032:	b8 01 00 00 00       	mov    $0x1,%eax
+  401037:	0f 05                	syscall
+  401039:	c3                   	ret
+
+000000000040103a <sys_exit>:
+  40103a:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  40103f:	0f 05                	syscall
+  401041:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  401048:	00 00 00 
+  40104b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+
+0000000000401050 <bump>:
+  401050:	8b 05 ca 1f 00 00    	mov    0x1fca(%rip),%eax        # 403020 <counter>
+  401056:	01 f8                	add    %edi,%eax
+  401058:	89 05 c2 1f 00 00    	mov    %eax,0x1fc2(%rip)        # 403020 <counter>
+  40105e:	c3                   	ret
+  40105f:	90                   	nop
+
+0000000000401060 <sum>:
+  401060:	85 f6                	test   %esi,%esi
+  401062:	7e 1c                	jle    401080 <sum+0x20>
+  401064:	48 63 f6             	movslq %esi,%rsi
+  401067:	31 c0                	xor    %eax,%eax
+  401069:	48 8d 14 b7          	lea    (%rdi,%rsi,4),%rdx
+  40106d:	0f 1f 00             	nopl   (%rax)
+  401070:	03 07                	add    (%rdi),%eax
+  401072:	48 83 c7 04          	add    $0x4,%rdi
+  401076:	48 39 d7             	cmp    %rdx,%rdi
+  401079:	75 f5                	jne    401070 <sum+0x10>
+  40107b:	c3                   	ret
+  40107c:	0f 1f 40 00          	nopl   0x0(%rax)
+  401080:	31 c0                	xor    %eax,%eax
+  401082:	c3                   	ret

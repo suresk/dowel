@@ -1,0 +1,1 @@
+ld: dup2.o:(.data+0x0): multiple definition of `dup'; dup1.o:(.data+0x0): first defined here

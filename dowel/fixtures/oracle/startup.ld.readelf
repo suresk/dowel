@@ -1,0 +1,99 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x40113a
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          13624 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         6
+  Size of section headers:           64 (bytes)
+  Number of section headers:         14
+  Section header string table index: 13
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .init             PROGBITS        0000000000401000 001000 000019 00  AX  0   0  1
+  [ 2] .text             PROGBITS        0000000000401020 001020 0001dc 00  AX  0   0 16
+  [ 3] .fini             PROGBITS        00000000004011fc 0011fc 000003 00  AX  0   0  1
+  [ 4] .rodata           PROGBITS        0000000000402000 002000 00000b 00   A  0   0  1
+  [ 5] .eh_frame         PROGBITS        0000000000402010 002010 0000fc 00   A  0   0  8
+  [ 6] .preinit_array    PREINIT_ARRAY   0000000000403fb8 002fb8 000008 08  WA  0   0  8
+  [ 7] .init_array       INIT_ARRAY      0000000000403fc0 002fc0 000028 08  WA  0   0  8
+  [ 8] .fini_array       FINI_ARRAY      0000000000403fe8 002fe8 000018 08  WA  0   0  8
+  [ 9] .bss              NOBITS          0000000000404000 003000 000020 00  WA  0   0 16
+  [10] .comment          PROGBITS        0000000000000000 003000 000027 01  MS  0   0  1
+  [11] .symtab           SYMTAB          0000000000000000 003028 000360 18     12  24  8
+  [12] .strtab           STRTAB          0000000000000000 003388 000135 00      0   0  1
+  [13] .shstrtab         STRTAB          0000000000000000 0034bd 000074 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x000190 0x000190 R   0x1000
+  LOAD           0x001000 0x0000000000401000 0x0000000000401000 0x0001ff 0x0001ff R E 0x1000
+  LOAD           0x002000 0x0000000000402000 0x0000000000402000 0x00010c 0x00010c R   0x1000
+  LOAD           0x002fb8 0x0000000000403fb8 0x0000000000403fb8 0x000048 0x000068 RW  0x1000
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x002fb8 0x0000000000403fb8 0x0000000000403fb8 0x000048 0x000048 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .init .text .fini 
+   02     .rodata .eh_frame 
+   03     .preinit_array .init_array .fini_array .bss 
+   04     
+   05     .preinit_array .init_array .fini_array 
+
+Symbol table '.symtab' contains 36 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS init_part.o
+     2: 0000000000402000     0 NOTYPE  LOCAL  DEFAULT    4 message
+     3: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS ctors.c
+     4: 00000000004011c0    28 FUNC    LOCAL  DEFAULT    2 early
+     5: 0000000000401080    28 FUNC    LOCAL  DEFAULT    2 c200
+     6: 00000000004010a0    28 FUNC    LOCAL  DEFAULT    2 c101
+     7: 00000000004010c0    28 FUNC    LOCAL  DEFAULT    2 plain
+     8: 0000000000401020    22 FUNC    LOCAL  DEFAULT    2 d150
+     9: 0000000000401040    22 FUNC    LOCAL  DEFAULT    2 dplain
+    10: 0000000000403fb8     8 OBJECT  LOCAL  DEFAULT    6 preinit
+    11: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS ctors2.c
+    12: 0000000000401120    10 FUNC    LOCAL  DEFAULT    2 c150
+    13: 0000000000401130    10 FUNC    LOCAL  DEFAULT    2 plain2
+    14: 0000000000401060    22 FUNC    LOCAL  DEFAULT    2 d101
+    15: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS mini_crt1.o
+    16: 0000000000401199    22 FUNC    LOCAL  DEFAULT    2 run_forward
+    17: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS 
+    18: 0000000000404000     0 NOTYPE  LOCAL  DEFAULT    8 __fini_array_end
+    19: 0000000000403fe8     0 NOTYPE  LOCAL  DEFAULT    8 __fini_array_start
+    20: 0000000000403fe8     0 NOTYPE  LOCAL  DEFAULT    7 __init_array_end
+    21: 0000000000403fc0     0 NOTYPE  LOCAL  DEFAULT    6 __preinit_array_end
+    22: 0000000000403fc0     0 NOTYPE  LOCAL  DEFAULT    7 __init_array_start
+    23: 0000000000403fb8     0 NOTYPE  LOCAL  DEFAULT    6 __preinit_array_start
+    24: 0000000000404000     4 OBJECT  GLOBAL DEFAULT    9 ctor_count
+    25: 0000000000401000     0 FUNC    GLOBAL DEFAULT    1 _init
+    26: 00000000004011af     8 FUNC    GLOBAL DEFAULT    2 sys_write
+    27: 000000000040113a    95 FUNC    GLOBAL DEFAULT    2 _start
+    28: 0000000000404000     0 NOTYPE  GLOBAL DEFAULT    9 __bss_start
+    29: 00000000004010e0    55 FUNC    GLOBAL DEFAULT    2 main
+    30: 0000000000404010    16 OBJECT  GLOBAL DEFAULT    9 ctor_log
+    31: 00000000004011e0    28 FUNC    GLOBAL DEFAULT    2 note
+    32: 00000000004011fc     0 FUNC    GLOBAL DEFAULT    3 _fini
+    33: 0000000000404000     0 NOTYPE  GLOBAL DEFAULT    9 _edata
+    34: 0000000000404020     0 NOTYPE  GLOBAL DEFAULT    9 _end
+    35: 00000000004011b7     7 FUNC    GLOBAL DEFAULT    2 sys_exit

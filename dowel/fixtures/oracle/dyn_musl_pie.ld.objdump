@@ -1,0 +1,57 @@
+
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000:	50                   	push   %rax
+    1001:	58                   	pop    %rax
+    1002:	c3                   	ret
+
+Disassembly of section .plt:
+
+0000000000001010 <__libc_start_main@plt-0x10>:
+    1010:	ff 35 da 2f 00 00    	push   0x2fda(%rip)        # 3ff0 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1016:	ff 25 dc 2f 00 00    	jmp    *0x2fdc(%rip)        # 3ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
+    101c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000001020 <__libc_start_main@plt>:
+    1020:	ff 25 da 2f 00 00    	jmp    *0x2fda(%rip)        # 4000 <__libc_start_main>
+    1026:	68 00 00 00 00       	push   $0x0
+    102b:	e9 e0 ff ff ff       	jmp    1010 <_init+0x10>
+
+Disassembly of section .text:
+
+0000000000001030 <main>:
+    1030:	48 83 ec 08          	sub    $0x8,%rsp
+    1034:	48 8d 3d c5 0f 00 00 	lea    0xfc5(%rip),%rdi        # 2000 <_fini+0xf6d>
+    103b:	ff 15 9f 2f 00 00    	call   *0x2f9f(%rip)        # 3fe0 <puts>
+    1041:	31 c0                	xor    %eax,%eax
+    1043:	48 83 3d d5 2f 00 00 	cmpq   $0x0,0x2fd5(%rip)        # 4020 <__environ>
+    104a:	00 
+    104b:	0f 95 c0             	setne  %al
+    104e:	48 83 c4 08          	add    $0x8,%rsp
+    1052:	c3                   	ret
+
+0000000000001053 <_start>:
+    1053:	48 31 ed             	xor    %rbp,%rbp
+    1056:	48 89 e7             	mov    %rsp,%rdi
+    1059:	48 8d 35 00 2e 00 00 	lea    0x2e00(%rip),%rsi        # 3e60 <_DYNAMIC>
+    1060:	48 83 e4 f0          	and    $0xfffffffffffffff0,%rsp
+    1064:	e8 07 00 00 00       	call   1070 <_start_c>
+    1069:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001070 <_start_c>:
+    1070:	8b 37                	mov    (%rdi),%esi
+    1072:	48 8d 57 08          	lea    0x8(%rdi),%rdx
+    1076:	4c 8d 05 16 00 00 00 	lea    0x16(%rip),%r8        # 1093 <_fini>
+    107d:	45 31 c9             	xor    %r9d,%r9d
+    1080:	48 8d 0d 79 ff ff ff 	lea    -0x87(%rip),%rcx        # 1000 <_init>
+    1087:	48 8d 3d a2 ff ff ff 	lea    -0x5e(%rip),%rdi        # 1030 <main>
+    108e:	e9 8d ff ff ff       	jmp    1020 <__libc_start_main@plt>
+
+Disassembly of section .fini:
+
+0000000000001093 <_fini>:
+    1093:	50                   	push   %rax
+    1094:	58                   	pop    %rax
+    1095:	c3                   	ret

@@ -1,0 +1,23 @@
+
+Archive index:
+square in square.o
+cube in cube.o
+unused in unused.o
+long_named in a_member_with_a_long_name.o
+count in count.o
+
+square.o:
+0000000000000000 T square
+
+cube.o:
+0000000000000000 T cube
+                 U square
+
+unused.o:
+0000000000000000 T unused
+
+a_member_with_a_long_name.o:
+0000000000000000 T long_named
+
+count.o:
+0000000000000000 D count

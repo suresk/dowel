@@ -1,0 +1,289 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x107b
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          44064 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         7
+  Size of section headers:           64 (bytes)
+  Number of section headers:         30
+  Section header string table index: 29
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .hash             HASH            00000000000001c8 0001c8 000010 04   A  3   0  8
+  [ 2] .gnu.hash         GNU_HASH        00000000000001d8 0001d8 00001c 00   A  3   0  8
+  [ 3] .dynsym           DYNSYM          00000000000001f8 0001f8 000018 18   A  4   1  8
+  [ 4] .dynstr           STRTAB          0000000000000210 000210 000001 00   A  0   0  1
+  [ 5] .rela.dyn         RELA            0000000000000218 000218 0000d8 18   A  3   0  8
+  [ 6] .init             PROGBITS        0000000000001000 001000 000003 00  AX  0   0  1
+  [ 7] .text             PROGBITS        0000000000001010 001010 005c7c 00  AX  0   0 16
+  [ 8] .fini             PROGBITS        0000000000006c8c 006c8c 000003 00  AX  0   0  1
+  [ 9] .rodata           PROGBITS        0000000000007000 007000 000d20 00   A  0   0 32
+  [10] .eh_frame         PROGBITS        0000000000007d20 007d20 000038 00   A  0   0  8
+  [11] .data.rel.ro      PROGBITS        0000000000008e98 007e98 000018 00  WA  0   0  8
+  [12] .dynamic          DYNAMIC         0000000000008eb0 007eb0 000130 10  WA  4   0  8
+  [13] .got              PROGBITS        0000000000008fe0 007fe0 000008 08  WA  0   0  8
+  [14] .got.plt          PROGBITS        0000000000008fe8 007fe8 000018 08  WA  0   0  8
+  [15] .data             PROGBITS        0000000000009000 008000 000110 00  WA  0   0 32
+  [16] .bss              NOBITS          0000000000009120 008110 000a58 00  WA  0   0 32
+  [17] .comment          PROGBITS        0000000000000000 008110 000046 01  MS  0   0  1
+  [18] .debug_aranges    PROGBITS        0000000000000000 008160 0000c0 00      0   0 16
+  [19] .debug_info       PROGBITS        0000000000000000 008220 0004fd 00      0   0  1
+  [20] .debug_abbrev     PROGBITS        0000000000000000 00871d 00020d 00      0   0  1
+  [21] .debug_line       PROGBITS        0000000000000000 00892a 000356 00      0   0  1
+  [22] .debug_frame      PROGBITS        0000000000000000 008c80 000058 00      0   0  8
+  [23] .debug_str        PROGBITS        0000000000000000 008cd8 00037e 01  MS  0   0  1
+  [24] .debug_line_str   PROGBITS        0000000000000000 009056 0000a4 01  MS  0   0  1
+  [25] .debug_loclists   PROGBITS        0000000000000000 0090fa 00023e 00      0   0  1
+  [26] .debug_rnglists   PROGBITS        0000000000000000 009338 000074 00      0   0  1
+  [27] .symtab           SYMTAB          0000000000000000 0093b0 001050 18     28  97  8
+  [28] .strtab           STRTAB          0000000000000000 00a400 000703 00      0   0  1
+  [29] .shstrtab         STRTAB          0000000000000000 00ab03 000118 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x0002f0 0x0002f0 R   0x1000
+  LOAD           0x001000 0x0000000000001000 0x0000000000001000 0x005c8f 0x005c8f R E 0x1000
+  LOAD           0x007000 0x0000000000007000 0x0000000000007000 0x000d58 0x000d58 R   0x1000
+  LOAD           0x007e98 0x0000000000008e98 0x0000000000008e98 0x000278 0x000ce0 RW  0x1000
+  DYNAMIC        0x007eb0 0x0000000000008eb0 0x0000000000008eb0 0x000130 0x000130 RW  0x8
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x007e98 0x0000000000008e98 0x0000000000008e98 0x000168 0x000168 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .hash .gnu.hash .dynsym .dynstr .rela.dyn 
+   01     .init .text .fini 
+   02     .rodata .eh_frame 
+   03     .data.rel.ro .dynamic .got .got.plt .data .bss 
+   04     .dynamic 
+   05     
+   06     .data.rel.ro .dynamic .got .got.plt 
+
+Dynamic section at offset 0x7eb0 contains 15 entries:
+  Tag        Type                         Name/Value
+ 0x000000000000000c (INIT)               0x1000
+ 0x000000000000000d (FINI)               0x6c8c
+ 0x0000000000000004 (HASH)               0x1c8
+ 0x000000006ffffef5 (GNU_HASH)           0x1d8
+ 0x0000000000000005 (STRTAB)             0x210
+ 0x0000000000000006 (SYMTAB)             0x1f8
+ 0x000000000000000a (STRSZ)              1 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000007 (RELA)               0x218
+ 0x0000000000000008 (RELASZ)             216 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffb (FLAGS_1)            Flags: PIE
+ 0x000000006ffffff9 (RELACOUNT)          9
+ 0x0000000000000000 (NULL)               0x0
+
+Relocation section '.rela.dyn' at offset 0x218 contains 9 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000008e98  0000000000000008 R_X86_64_RELATIVE                         91c8
+0000000000008ea0  0000000000000008 R_X86_64_RELATIVE                         9020
+0000000000008ea8  0000000000000008 R_X86_64_RELATIVE                         9b68
+0000000000008fe0  0000000000000008 R_X86_64_RELATIVE                         8eb0
+0000000000009000  0000000000000008 R_X86_64_RELATIVE                         9020
+0000000000009038  0000000000000008 R_X86_64_RELATIVE                         6580
+0000000000009068  0000000000000008 R_X86_64_RELATIVE                         65c0
+0000000000009070  0000000000000008 R_X86_64_RELATIVE                         65b0
+0000000000009078  0000000000000008 R_X86_64_RELATIVE                         95a8
+
+Symbol table '.dynsym' contains 1 entry:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+
+Symbol table '.symtab' contains 174 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS rcrt1.c
+     2: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS exit.lo
+     3: 00000000000015a0     1 FUNC    LOCAL  DEFAULT    7 dummy
+     4: 00000000000015b0    58 FUNC    LOCAL  DEFAULT    7 libc_exit_fini
+     5: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS hello_musl.c
+     6: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS __libc_start_main.lo
+     7: 0000000000001290     1 FUNC    LOCAL  DEFAULT    7 dummy
+     8: 00000000000012a0     1 FUNC    LOCAL  DEFAULT    7 dummy1
+     9: 00000000000014e0    50 FUNC    LOCAL  DEFAULT    7 libc_start_init
+    10: 0000000000001520    49 FUNC    LOCAL  DEFAULT    7 libc_start_main_stage2
+    11: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS lite_malloc.lo
+    12: 0000000000001600   727 FUNC    LOCAL  DEFAULT    7 __simple_malloc
+    13: 00000000000091c8     4 OBJECT  LOCAL  DEFAULT   16 lock
+    14: 00000000000091c0     8 OBJECT  LOCAL  DEFAULT   16 cur.0
+    15: 00000000000091b8     8 OBJECT  LOCAL  DEFAULT   16 end.1
+    16: 00000000000091b0     8 OBJECT  LOCAL  DEFAULT   16 brk.2
+    17: 00000000000091a8     4 OBJECT  LOCAL  DEFAULT   16 mmap_step.3
+    18: 00000000000018f0     5 FUNC    LOCAL  DEFAULT    7 default_malloc
+    19: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS free.lo
+    20: 0000000000001900   262 FUNC    LOCAL  DEFAULT    7 get_meta
+    21: 0000000000001a10  1000 FUNC    LOCAL  DEFAULT    7 nontrivial_free
+    22: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS malloc.lo
+    23: 00000000000023d0  2534 FUNC    LOCAL  DEFAULT    7 alloc_slot
+    24: 0000000000007020    32 OBJECT  LOCAL  DEFAULT    9 debruijn32.0
+    25: 0000000000007050    27 OBJECT  LOCAL  DEFAULT    9 small_cnt_tab
+    26: 0000000000007040     4 OBJECT  LOCAL  DEFAULT    9 med_cnt_tab
+    27: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS mmap.lo
+    28: 0000000000003420     1 FUNC    LOCAL  DEFAULT    7 dummy
+    29: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS munmap.lo
+    30: 0000000000003550     1 FUNC    LOCAL  DEFAULT    7 dummy
+    31: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS stdout.lo
+    32: 00000000000095a0  1032 OBJECT  LOCAL  DEFAULT   16 buf
+    33: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS vfprintf.lo
+    34: 0000000000003660   489 FUNC    LOCAL  DEFAULT    7 pop_arg
+    35: 0000000000003850   238 FUNC    LOCAL  DEFAULT    7 pad.part.0
+    36: 0000000000003940  4692 FUNC    LOCAL  DEFAULT    7 fmt_fp
+    37: 0000000000007260    16 OBJECT  LOCAL  DEFAULT    9 xdigits
+    38: 0000000000004ba0  3682 FUNC    LOCAL  DEFAULT    7 printf_core
+    39: 0000000000007280   464 OBJECT  LOCAL  DEFAULT    9 states
+    40: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS __init_tls.lo
+    41: 0000000000005fa0   538 FUNC    LOCAL  DEFAULT    7 static_init_tls
+    42: 00000000000099c0    48 OBJECT  LOCAL  DEFAULT   16 main_tls
+    43: 0000000000009a00   336 OBJECT  LOCAL  DEFAULT   16 builtin_tls
+    44: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS strerror.lo
+    45: 00000000000075a0  1914 OBJECT  LOCAL  DEFAULT    9 errmsgstr
+    46: 0000000000007480   264 OBJECT  LOCAL  DEFAULT    9 errmsgidx
+    47: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS __lctrans.lo
+    48: 00000000000062e0     4 FUNC    LOCAL  DEFAULT    7 dummy
+    49: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS frexpl.lo
+    50: 0000000000006380   154 FUNC    LOCAL  DEFAULT    7 frexpl.localalias
+    51: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS __stdio_close.lo
+    52: 0000000000006570     3 FUNC    LOCAL  DEFAULT    7 dummy
+    53: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS __stdio_exit.lo
+    54: 0000000000006a70   105 FUNC    LOCAL  DEFAULT    7 close_file
+    55: 0000000000009b60     8 OBJECT  LOCAL  DEFAULT   16 dummy_file
+    56: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS ofl.lo
+    57: 0000000000009b68     4 OBJECT  LOCAL  DEFAULT   16 ofl_lock
+    58: 0000000000009b70     8 OBJECT  LOCAL  DEFAULT   16 ofl_head
+    59: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS 
+    60: 00000000000012b0   552 FUNC    LOCAL  DEFAULT    7 __init_libc
+    61: 00000000000062a0    51 FUNC    LOCAL  DEFAULT    7 __syscall_ret
+    62: 0000000000008eb0     0 OBJECT  LOCAL  DEFAULT   12 _DYNAMIC
+    63: 0000000000003430   224 FUNC    LOCAL  DEFAULT    7 __mmap
+    64: 0000000000006520    65 FUNC    LOCAL  DEFAULT    7 __unlockfile
+    65: 00000000000062f0     5 FUNC    LOCAL  DEFAULT    7 __lctrans
+    66: 0000000000006b30   291 FUNC    LOCAL  DEFAULT    7 __stdio_write
+    67: 0000000000006650    75 FUNC    LOCAL  DEFAULT    7 __towrite
+    68: 0000000000003420     1 FUNC    LOCAL  DEFAULT    7 __vm_wait
+    69: 0000000000006c60    28 FUNC    LOCAL  DEFAULT    7 __ofl_lock
+    70: 0000000000005e50    68 FUNC    LOCAL  DEFAULT    7 __unlock
+    71: 0000000000002dc0  1183 FUNC    LOCAL  DEFAULT    7 __libc_malloc_impl
+    72: 0000000000008e98     0 NOTYPE  LOCAL  DEFAULT   11 __fini_array_end
+    73: 00000000000068f5     0 FUNC    LOCAL  DEFAULT    7 __set_thread_area
+    74: 0000000000005f10   137 FUNC    LOCAL  DEFAULT    7 __copy_tls
+    75: 0000000000006440   218 FUNC    LOCAL  DEFAULT    7 __lockfile
+    76: 0000000000006220    14 FUNC    LOCAL  DEFAULT    7 ___errno_location
+    77: 0000000000005fa0   538 FUNC    LOCAL  DEFAULT    7 __init_tls
+    78: 00000000000062e0     4 FUNC    LOCAL  DEFAULT    7 __lctrans_impl
+    79: 00000000000015a0     1 FUNC    LOCAL  DEFAULT    7 __funcs_on_exit
+    80: 00000000000010a0   445 FUNC    LOCAL  DEFAULT    7 _start_c
+    81: 0000000000001e00   576 FUNC    LOCAL  DEFAULT    7 __libc_free
+    82: 00000000000014e0    50 FUNC    LOCAL  DEFAULT    7 __libc_start_init
+    83: 00000000000061c0    75 FUNC    LOCAL  DEFAULT    7 __init_ssp
+    84: 0000000000008e98     0 NOTYPE  LOCAL  DEFAULT   11 __fini_array_start
+    85: 00000000000066b0   215 FUNC    LOCAL  DEFAULT    7 __fwritex
+    86: 0000000000006ae0    70 FUNC    LOCAL  DEFAULT    7 __stdio_exit
+    87: 0000000000005d60   226 FUNC    LOCAL  DEFAULT    7 __lock
+    88: 0000000000008e98     0 NOTYPE  LOCAL  DEFAULT   11 __init_array_end
+    89: 0000000000006570     3 FUNC    LOCAL  DEFAULT    7 __aio_close
+    90: 0000000000006910    21 FUNC    LOCAL  DEFAULT    7 __lseek
+    91: 0000000000002090   817 FUNC    LOCAL  DEFAULT    7 __malloc_alloc_meta
+    92: 0000000000003400    27 FUNC    LOCAL  DEFAULT    7 __madvise
+    93: 00000000000015b0    58 FUNC    LOCAL  DEFAULT    7 __libc_exit_fini
+    94: 0000000000008fe8     0 OBJECT  LOCAL  DEFAULT   14 _GLOBAL_OFFSET_TABLE_
+    95: 0000000000006ae0    70 FUNC    LOCAL  DEFAULT    7 __stdio_exit_needed
+    96: 0000000000008e98     0 NOTYPE  LOCAL  DEFAULT   11 __init_array_start
+    97: 0000000000006210     2 FUNC    WEAK   HIDDEN     7 __stack_chk_fail_local
+    98: 0000000000009b50     4 OBJECT  GLOBAL HIDDEN    16 __thread_list_lock
+    99: 0000000000009000     8 OBJECT  GLOBAL HIDDEN    15 __stdout_used
+   100: 0000000000003590   195 FUNC    GLOBAL DEFAULT    7 printf
+   101: 0000000000008ea0     8 OBJECT  GLOBAL DEFAULT   11 stdout
+   102: 0000000000006300    25 FUNC    GLOBAL HIDDEN     7 __lctrans_cur
+   103: 0000000000008e98     8 OBJECT  GLOBAL HIDDEN    11 __bump_lockptr
+   104: 0000000000007080    96 OBJECT  GLOBAL HIDDEN     9 __malloc_size_classes
+   105: 0000000000006260    21 FUNC    GLOBAL DEFAULT    7 strerror
+   106: 00000000000065c0   130 FUNC    GLOBAL HIDDEN     7 __stdout_write
+   107: 0000000000003560    45 FUNC    WEAK   DEFAULT    7 munmap
+   108: 0000000000009b58     8 OBJECT  GLOBAL DEFAULT   16 __stack_chk_guard
+   109: 0000000000003510    55 FUNC    GLOBAL HIDDEN     7 __mprotect
+   110: 0000000000006c80    12 FUNC    GLOBAL HIDDEN     7 __ofl_unlock
+   111: 0000000000009138     8 OBJECT  GLOBAL HIDDEN    16 __hwcap
+   112: 0000000000006320    77 FUNC    GLOBAL DEFAULT    7 __fpclassifyl
+   113: 0000000000005c5d     0 FUNC    GLOBAL DEFAULT    7 memcpy
+   114: 00000000000018f0     5 FUNC    WEAK   DEFAULT    7 malloc
+   115: 0000000000009140   104 OBJECT  GLOBAL HIDDEN    16 __libc
+   116: 0000000000006420    27 FUNC    GLOBAL DEFAULT    7 wctomb
+   117: 0000000000009b60     8 OBJECT  WEAK   HIDDEN    16 __stdin_used
+   118: 00000000000065b0     8 FUNC    GLOBAL HIDDEN     7 __stdio_seek
+   119: 00000000000099a8     8 OBJECT  WEAK   DEFAULT   16 _environ
+   120: 0000000000006910    21 FUNC    WEAK   DEFAULT    7 lseek
+   121: 00000000000099a8     8 OBJECT  GLOBAL DEFAULT   16 __environ
+   122: 0000000000003430   224 FUNC    WEAK   DEFAULT    7 mmap
+   123: 0000000000006280    23 FUNC    GLOBAL DEFAULT    7 _Exit
+   124: 00000000000066a0     5 FUNC    GLOBAL HIDDEN     7 __towrite_needs_stdio_exit
+   125: 0000000000006210     2 FUNC    GLOBAL DEFAULT    7 __stack_chk_fail
+   126: 0000000000001000     0 NOTYPE  GLOBAL DEFAULT    6 _init
+   127: 0000000000005c30    45 FUNC    GLOBAL DEFAULT    7 strnlen
+   128: 0000000000002040    68 FUNC    GLOBAL DEFAULT    7 __malloc_atfork
+   129: 0000000000005c5d     0 NOTYPE  GLOBAL HIDDEN     7 __memcpy_fwd
+   130: 0000000000006230    44 FUNC    WEAK   DEFAULT    7 strerror_l
+   131: 00000000000099a8     8 OBJECT  WEAK   DEFAULT   16 environ
+   132: 0000000000008ea8     8 OBJECT  GLOBAL HIDDEN    11 __stdio_ofl_lockptr
+   133: 0000000000003400    27 FUNC    WEAK   DEFAULT    7 madvise
+   134: 0000000000006830   197 FUNC    GLOBAL DEFAULT    7 memchr
+   135: 00000000000099a8     8 OBJECT  WEAK   DEFAULT   16 ___environ
+   136: 0000000000009130     8 OBJECT  GLOBAL DEFAULT   16 __progname
+   137: 000000000000107b     0 NOTYPE  GLOBAL DEFAULT    7 _start
+   138: 00000000000091e0   928 OBJECT  GLOBAL HIDDEN    16 __malloc_context
+   139: 00000000000018e0     5 FUNC    GLOBAL HIDDEN     7 __libc_malloc
+   140: 0000000000009020   232 OBJECT  GLOBAL HIDDEN    15 __stdout_FILE
+   141: 0000000000003260   406 FUNC    GLOBAL HIDDEN     7 __malloc_allzerop
+   142: 0000000000009130     8 OBJECT  WEAK   DEFAULT   16 program_invocation_short_name
+   143: 0000000000005ea0   107 FUNC    GLOBAL HIDDEN     7 __init_tp
+   144: 0000000000009580     4 OBJECT  GLOBAL HIDDEN    16 __malloc_lock
+   145: 0000000000009110     0 NOTYPE  GLOBAL DEFAULT   16 __bss_start
+   146: 0000000000005c8f     0 FUNC    GLOBAL DEFAULT    7 memset
+   147: 0000000000001030    75 FUNC    GLOBAL DEFAULT    7 main
+   148: 0000000000001260    35 FUNC    GLOBAL HIDDEN     7 __dls2
+   149: 0000000000006370    13 FUNC    GLOBAL DEFAULT    7 __signbitl
+   150: 0000000000006c8c     0 NOTYPE  GLOBAL DEFAULT    8 _fini
+   151: 0000000000003430   224 FUNC    WEAK   DEFAULT    7 mmap64
+   152: 0000000000006790   147 FUNC    WEAK   DEFAULT    7 fwrite_unlocked
+   153: 0000000000006790   147 FUNC    GLOBAL DEFAULT    7 fwrite
+   154: 0000000000009110     0 NOTYPE  GLOBAL DEFAULT   15 _edata
+   155: 0000000000009b78     0 NOTYPE  GLOBAL DEFAULT   16 _end
+   156: 0000000000006580    35 FUNC    GLOBAL HIDDEN     7 __stdio_close
+   157: 0000000000006220    14 FUNC    GLOBAL DEFAULT    7 __errno_location
+   158: 0000000000006230    44 FUNC    GLOBAL DEFAULT    7 __strerror_l
+   159: 0000000000001010    27 FUNC    GLOBAL DEFAULT    7 exit
+   160: 0000000000009b60     8 OBJECT  WEAK   HIDDEN    16 __stderr_used
+   161: 0000000000003560    45 FUNC    GLOBAL HIDDEN     7 __munmap
+   162: 0000000000006380   154 FUNC    GLOBAL DEFAULT    7 frexpl
+   163: 0000000000001560    52 FUNC    GLOBAL DEFAULT    7 __libc_start_main
+   164: 0000000000006910    21 FUNC    WEAK   DEFAULT    7 lseek64
+   165: 0000000000009128     8 OBJECT  WEAK   DEFAULT   16 program_invocation_name
+   166: 000000000000910c     4 OBJECT  GLOBAL HIDDEN    15 __default_stacksize
+   167: 0000000000003510    55 FUNC    WEAK   DEFAULT    7 mprotect
+   168: 0000000000009108     4 OBJECT  GLOBAL HIDDEN    15 __default_guardsize
+   169: 0000000000006930   315 FUNC    GLOBAL DEFAULT    7 wcrtomb
+   170: 0000000000009120     8 OBJECT  GLOBAL HIDDEN    16 __sysinfo
+   171: 0000000000005a10   536 FUNC    GLOBAL DEFAULT    7 vfprintf
+   172: 0000000000009128     8 OBJECT  GLOBAL DEFAULT   16 __progname_full
+   173: 00000000000015f0     5 FUNC    GLOBAL DEFAULT    7 free

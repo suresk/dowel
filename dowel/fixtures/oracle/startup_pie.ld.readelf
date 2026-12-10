@@ -1,0 +1,112 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x113a
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          13696 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         7
+  Size of section headers:           64 (bytes)
+  Number of section headers:         20
+  Section header string table index: 19
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .hash             HASH            00000000000001c8 0001c8 000010 04   A  3   0  8
+  [ 2] .gnu.hash         GNU_HASH        00000000000001d8 0001d8 00001c 00   A  3   0  8
+  [ 3] .dynsym           DYNSYM          00000000000001f8 0001f8 000018 18   A  4   1  8
+  [ 4] .dynstr           STRTAB          0000000000000210 000210 000001 00   A  0   0  1
+  [ 5] .rela.dyn         RELA            0000000000000218 000218 0000d8 18   A  3   0  8
+  [ 6] .init             PROGBITS        0000000000001000 001000 000019 00  AX  0   0  1
+  [ 7] .text             PROGBITS        0000000000001020 001020 0001dc 00  AX  0   0 16
+  [ 8] .fini             PROGBITS        00000000000011fc 0011fc 000003 00  AX  0   0  1
+  [ 9] .rodata           PROGBITS        0000000000002000 002000 00000b 00   A  0   0  1
+  [10] .eh_frame         PROGBITS        0000000000002010 002010 0000fc 00   A  0   0  8
+  [11] .preinit_array    PREINIT_ARRAY   0000000000003e28 002e28 000008 08  WA  0   0  8
+  [12] .init_array       INIT_ARRAY      0000000000003e30 002e30 000028 08  WA  0   0  8
+  [13] .fini_array       FINI_ARRAY      0000000000003e58 002e58 000018 08  WA  0   0  8
+  [14] .dynamic          DYNAMIC         0000000000003e70 002e70 000190 10  WA  4   0  8
+  [15] .bss              NOBITS          0000000000004000 003000 000020 00  WA  0   0 16
+  [16] .comment          PROGBITS        0000000000000000 003000 000027 01  MS  0   0  1
+  [17] .symtab           SYMTAB          0000000000000000 003028 000378 18     18  25  8
+  [18] .strtab           STRTAB          0000000000000000 0033a0 00013e 00      0   0  1
+  [19] .shstrtab         STRTAB          0000000000000000 0034de 0000a1 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x0002f0 0x0002f0 R   0x1000
+  LOAD           0x001000 0x0000000000001000 0x0000000000001000 0x0001ff 0x0001ff R E 0x1000
+  LOAD           0x002000 0x0000000000002000 0x0000000000002000 0x00010c 0x00010c R   0x1000
+  LOAD           0x002e28 0x0000000000003e28 0x0000000000003e28 0x0001d8 0x0001f8 RW  0x1000
+  DYNAMIC        0x002e70 0x0000000000003e70 0x0000000000003e70 0x000190 0x000190 RW  0x8
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x002e28 0x0000000000003e28 0x0000000000003e28 0x0001d8 0x0001d8 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .hash .gnu.hash .dynsym .dynstr .rela.dyn 
+   01     .init .text .fini 
+   02     .rodata .eh_frame 
+   03     .preinit_array .init_array .fini_array .dynamic .bss 
+   04     .dynamic 
+   05     
+   06     .preinit_array .init_array .fini_array .dynamic 
+
+Symbol table '.dynsym' contains 1 entry:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+
+Symbol table '.symtab' contains 37 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS mini_crt1.o
+     2: 0000000000001199    22 FUNC    LOCAL  DEFAULT    7 run_forward
+     3: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS init_part.o
+     4: 0000000000002000     0 NOTYPE  LOCAL  DEFAULT    9 message
+     5: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS ctors.c
+     6: 00000000000011c0    28 FUNC    LOCAL  DEFAULT    7 early
+     7: 0000000000001080    28 FUNC    LOCAL  DEFAULT    7 c200
+     8: 00000000000010a0    28 FUNC    LOCAL  DEFAULT    7 c101
+     9: 00000000000010c0    28 FUNC    LOCAL  DEFAULT    7 plain
+    10: 0000000000001020    22 FUNC    LOCAL  DEFAULT    7 d150
+    11: 0000000000001040    22 FUNC    LOCAL  DEFAULT    7 dplain
+    12: 0000000000003e28     8 OBJECT  LOCAL  DEFAULT   11 preinit
+    13: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS ctors2.c
+    14: 0000000000001120    10 FUNC    LOCAL  DEFAULT    7 c150
+    15: 0000000000001130    10 FUNC    LOCAL  DEFAULT    7 plain2
+    16: 0000000000001060    22 FUNC    LOCAL  DEFAULT    7 d101
+    17: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS 
+    18: 0000000000003e70     0 OBJECT  LOCAL  DEFAULT   14 _DYNAMIC
+    19: 0000000000003e70     0 NOTYPE  LOCAL  DEFAULT   13 __fini_array_end
+    20: 0000000000003e58     0 NOTYPE  LOCAL  DEFAULT   13 __fini_array_start
+    21: 0000000000003e58     0 NOTYPE  LOCAL  DEFAULT   12 __init_array_end
+    22: 0000000000003e30     0 NOTYPE  LOCAL  DEFAULT   11 __preinit_array_end
+    23: 0000000000003e30     0 NOTYPE  LOCAL  DEFAULT   12 __init_array_start
+    24: 0000000000003e28     0 NOTYPE  LOCAL  DEFAULT   11 __preinit_array_start
+    25: 0000000000004000     4 OBJECT  GLOBAL DEFAULT   15 ctor_count
+    26: 0000000000001000     0 FUNC    GLOBAL DEFAULT    6 _init
+    27: 00000000000011af     8 FUNC    GLOBAL DEFAULT    7 sys_write
+    28: 000000000000113a    95 FUNC    GLOBAL DEFAULT    7 _start
+    29: 0000000000004000     0 NOTYPE  GLOBAL DEFAULT   15 __bss_start
+    30: 00000000000010e0    55 FUNC    GLOBAL DEFAULT    7 main
+    31: 0000000000004010    16 OBJECT  GLOBAL DEFAULT   15 ctor_log
+    32: 00000000000011e0    28 FUNC    GLOBAL DEFAULT    7 note
+    33: 00000000000011fc     0 FUNC    GLOBAL DEFAULT    8 _fini
+    34: 0000000000004000     0 NOTYPE  GLOBAL DEFAULT   15 _edata
+    35: 0000000000004020     0 NOTYPE  GLOBAL DEFAULT   15 _end
+    36: 00000000000011b7     7 FUNC    GLOBAL DEFAULT    7 sys_exit

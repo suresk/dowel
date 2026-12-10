@@ -1,0 +1,79 @@
+
+
+Disassembly of section .init:
+
+0000000000401000 <_init>:
+  401000:	50                   	push   %rax
+  401001:	58                   	pop    %rax
+  401002:	c3                   	ret
+
+Disassembly of section .text:
+
+0000000000401010 <main>:
+  401010:	48 8d 05 e9 0f 00 00 	lea    0xfe9(%rip),%rax        # 402000 <two>
+  401017:	48 8d 15 f2 0f 00 00 	lea    0xff2(%rip),%rdx        # 402010 <__stop_items>
+  40101e:	48 39 d0             	cmp    %rdx,%rax
+  401021:	73 23                	jae    401046 <main+0x36>
+  401023:	48 83 ea 01          	sub    $0x1,%rdx
+  401027:	48 29 c2             	sub    %rax,%rdx
+  40102a:	48 c1 ea 02          	shr    $0x2,%rdx
+  40102e:	48 8d 4c 90 04       	lea    0x4(%rax,%rdx,4),%rcx
+  401033:	31 d2                	xor    %edx,%edx
+  401035:	0f 1f 00             	nopl   (%rax)
+  401038:	03 10                	add    (%rax),%edx
+  40103a:	48 83 c0 04          	add    $0x4,%rax
+  40103e:	48 39 c8             	cmp    %rcx,%rax
+  401041:	75 f5                	jne    401038 <main+0x28>
+  401043:	89 d0                	mov    %edx,%eax
+  401045:	c3                   	ret
+  401046:	31 d2                	xor    %edx,%edx
+  401048:	eb f9                	jmp    401043 <main+0x33>
+
+000000000040104a <_start>:
+  40104a:	31 ed                	xor    %ebp,%ebp
+  40104c:	e8 af ff ff ff       	call   401000 <_init>
+  401051:	48 8d 1d a8 1f 00 00 	lea    0x1fa8(%rip),%rbx        # 403000 <__bss_start>
+  401058:	4c 8d 25 a1 1f 00 00 	lea    0x1fa1(%rip),%r12        # 403000 <__bss_start>
+  40105f:	e8 45 00 00 00       	call   4010a9 <run_forward>
+  401064:	48 8d 1d 95 1f 00 00 	lea    0x1f95(%rip),%rbx        # 403000 <__bss_start>
+  40106b:	4c 8d 25 8e 1f 00 00 	lea    0x1f8e(%rip),%r12        # 403000 <__bss_start>
+  401072:	e8 32 00 00 00       	call   4010a9 <run_forward>
+  401077:	e8 94 ff ff ff       	call   401010 <main>
+  40107c:	41 89 c5             	mov    %eax,%r13d
+  40107f:	4c 8d 25 7a 1f 00 00 	lea    0x1f7a(%rip),%r12        # 403000 <__bss_start>
+  401086:	48 8d 1d 73 1f 00 00 	lea    0x1f73(%rip),%rbx        # 403000 <__bss_start>
+  40108d:	4c 39 e3             	cmp    %r12,%rbx
+  401090:	74 08                	je     40109a <_start+0x50>
+  401092:	48 83 eb 08          	sub    $0x8,%rbx
+  401096:	ff 13                	call   *(%rbx)
+  401098:	eb f3                	jmp    40108d <_start+0x43>
+  40109a:	e8 2f 00 00 00       	call   4010ce <_fini>
+  40109f:	44 89 ef             	mov    %r13d,%edi
+  4010a2:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  4010a7:	0f 05                	syscall
+
+00000000004010a9 <run_forward>:
+  4010a9:	48 83 ec 08          	sub    $0x8,%rsp
+  4010ad:	4c 39 e3             	cmp    %r12,%rbx
+  4010b0:	74 08                	je     4010ba <run_forward+0x11>
+  4010b2:	ff 13                	call   *(%rbx)
+  4010b4:	48 83 c3 08          	add    $0x8,%rbx
+  4010b8:	eb f3                	jmp    4010ad <run_forward+0x4>
+  4010ba:	48 83 c4 08          	add    $0x8,%rsp
+  4010be:	c3                   	ret
+
+00000000004010bf <sys_write>:
+  4010bf:	b8 01 00 00 00       	mov    $0x1,%eax
+  4010c4:	0f 05                	syscall
+  4010c6:	c3                   	ret
+
+00000000004010c7 <sys_exit>:
+  4010c7:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  4010cc:	0f 05                	syscall
+
+Disassembly of section .fini:
+
+00000000004010ce <_fini>:
+  4010ce:	50                   	push   %rax
+  4010cf:	58                   	pop    %rax
+  4010d0:	c3                   	ret

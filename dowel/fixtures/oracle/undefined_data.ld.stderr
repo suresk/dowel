@@ -1,0 +1,3 @@
+ld: undef_data.o: in function `main':
+undef_data.c:(.text.startup+0x9): undefined reference to `missing'
+ld: undef_data.o:(.data.rel+0x0): undefined reference to `missing'

@@ -1,0 +1,8 @@
+start.o
+use_ping.o
+libping.a
+(libping.a)ping.o
+libpong.a
+(libpong.a)pong.o
+libping.a
+(libping.a)back.o

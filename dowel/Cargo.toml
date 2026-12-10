@@ -1,0 +1,12 @@
+[package]
+name = "dowel"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "The static linker you build in 'Build a Linker in Rust'."
+license = "MIT"
+authors = ["Spencer Uresk"]
+repository = "https://github.com/suresk/dowel"
+readme = "../README.md"
+
+[dependencies]

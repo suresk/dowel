@@ -1,0 +1,6 @@
+start.o
+use_math.o
+libmath.a
+(libmath.a)cube.o
+(libmath.a)a_member_with_a_long_name.o
+(libmath.a)square.o

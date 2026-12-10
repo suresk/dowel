@@ -1,0 +1,157 @@
+
+
+Disassembly of section .init:
+
+0000000000401000 <_init>:
+  401000:	50                   	push   %rax
+  401001:	bf 01 00 00 00       	mov    $0x1,%edi
+  401006:	48 8d 35 f3 0f 00 00 	lea    0xff3(%rip),%rsi        # 402000 <message>
+  40100d:	ba 05 00 00 00       	mov    $0x5,%edx
+  401012:	e8 98 01 00 00       	call   4011af <sys_write>
+  401017:	58                   	pop    %rax
+  401018:	c3                   	ret
+
+Disassembly of section .text:
+
+0000000000401020 <d150>:
+  401020:	ba 01 00 00 00       	mov    $0x1,%edx
+  401025:	48 8d 35 d9 0f 00 00 	lea    0xfd9(%rip),%rsi        # 402005 <message+0x5>
+  40102c:	bf 01 00 00 00       	mov    $0x1,%edi
+  401031:	e9 79 01 00 00       	jmp    4011af <sys_write>
+  401036:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40103d:	00 00 00 
+
+0000000000401040 <dplain>:
+  401040:	ba 01 00 00 00       	mov    $0x1,%edx
+  401045:	48 8d 35 bb 0f 00 00 	lea    0xfbb(%rip),%rsi        # 402007 <message+0x7>
+  40104c:	bf 01 00 00 00       	mov    $0x1,%edi
+  401051:	e9 59 01 00 00       	jmp    4011af <sys_write>
+  401056:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40105d:	00 00 00 
+
+0000000000401060 <d101>:
+  401060:	ba 01 00 00 00       	mov    $0x1,%edx
+  401065:	48 8d 35 9d 0f 00 00 	lea    0xf9d(%rip),%rsi        # 402009 <message+0x9>
+  40106c:	bf 01 00 00 00       	mov    $0x1,%edi
+  401071:	e9 39 01 00 00       	jmp    4011af <sys_write>
+  401076:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40107d:	00 00 00 
+
+0000000000401080 <c200>:
+  401080:	48 63 05 79 2f 00 00 	movslq 0x2f79(%rip),%rax        # 404000 <ctor_count>
+  401087:	8d 50 01             	lea    0x1(%rax),%edx
+  40108a:	89 15 70 2f 00 00    	mov    %edx,0x2f70(%rip)        # 404000 <ctor_count>
+  401090:	48 8d 15 79 2f 00 00 	lea    0x2f79(%rip),%rdx        # 404010 <ctor_log>
+  401097:	c6 04 02 63          	movb   $0x63,(%rdx,%rax,1)
+  40109b:	c3                   	ret
+  40109c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+00000000004010a0 <c101>:
+  4010a0:	48 63 05 59 2f 00 00 	movslq 0x2f59(%rip),%rax        # 404000 <ctor_count>
+  4010a7:	8d 50 01             	lea    0x1(%rax),%edx
+  4010aa:	89 15 50 2f 00 00    	mov    %edx,0x2f50(%rip)        # 404000 <ctor_count>
+  4010b0:	48 8d 15 59 2f 00 00 	lea    0x2f59(%rip),%rdx        # 404010 <ctor_log>
+  4010b7:	c6 04 02 62          	movb   $0x62,(%rdx,%rax,1)
+  4010bb:	c3                   	ret
+  4010bc:	0f 1f 40 00          	nopl   0x0(%rax)
+
+00000000004010c0 <plain>:
+  4010c0:	48 63 05 39 2f 00 00 	movslq 0x2f39(%rip),%rax        # 404000 <ctor_count>
+  4010c7:	8d 50 01             	lea    0x1(%rax),%edx
+  4010ca:	89 15 30 2f 00 00    	mov    %edx,0x2f30(%rip)        # 404000 <ctor_count>
+  4010d0:	48 8d 15 39 2f 00 00 	lea    0x2f39(%rip),%rdx        # 404010 <ctor_log>
+  4010d7:	c6 04 02 64          	movb   $0x64,(%rdx,%rax,1)
+  4010db:	c3                   	ret
+  4010dc:	0f 1f 40 00          	nopl   0x0(%rax)
+
+00000000004010e0 <main>:
+  4010e0:	48 83 ec 08          	sub    $0x8,%rsp
+  4010e4:	48 63 05 15 2f 00 00 	movslq 0x2f15(%rip),%rax        # 404000 <ctor_count>
+  4010eb:	48 8d 35 1e 2f 00 00 	lea    0x2f1e(%rip),%rsi        # 404010 <ctor_log>
+  4010f2:	bf 01 00 00 00       	mov    $0x1,%edi
+  4010f7:	8d 50 01             	lea    0x1(%rax),%edx
+  4010fa:	c6 04 06 0a          	movb   $0xa,(%rsi,%rax,1)
+  4010fe:	89 15 fc 2e 00 00    	mov    %edx,0x2efc(%rip)        # 404000 <ctor_count>
+  401104:	48 63 d2             	movslq %edx,%rdx
+  401107:	e8 a3 00 00 00       	call   4011af <sys_write>
+  40110c:	8b 05 ee 2e 00 00    	mov    0x2eee(%rip),%eax        # 404000 <ctor_count>
+  401112:	48 83 c4 08          	add    $0x8,%rsp
+  401116:	c3                   	ret
+  401117:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+  40111e:	00 00 
+
+0000000000401120 <c150>:
+  401120:	bf 78 00 00 00       	mov    $0x78,%edi
+  401125:	e9 b6 00 00 00       	jmp    4011e0 <note>
+  40112a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000401130 <plain2>:
+  401130:	bf 79 00 00 00       	mov    $0x79,%edi
+  401135:	e9 a6 00 00 00       	jmp    4011e0 <note>
+
+000000000040113a <_start>:
+  40113a:	31 ed                	xor    %ebp,%ebp
+  40113c:	e8 bf fe ff ff       	call   401000 <_init>
+  401141:	48 8d 1d 70 2e 00 00 	lea    0x2e70(%rip),%rbx        # 403fb8 <preinit>
+  401148:	4c 8d 25 71 2e 00 00 	lea    0x2e71(%rip),%r12        # 403fc0 <__init_array_start>
+  40114f:	e8 45 00 00 00       	call   401199 <run_forward>
+  401154:	48 8d 1d 65 2e 00 00 	lea    0x2e65(%rip),%rbx        # 403fc0 <__init_array_start>
+  40115b:	4c 8d 25 86 2e 00 00 	lea    0x2e86(%rip),%r12        # 403fe8 <__fini_array_start>
+  401162:	e8 32 00 00 00       	call   401199 <run_forward>
+  401167:	e8 74 ff ff ff       	call   4010e0 <main>
+  40116c:	41 89 c5             	mov    %eax,%r13d
+  40116f:	4c 8d 25 72 2e 00 00 	lea    0x2e72(%rip),%r12        # 403fe8 <__fini_array_start>
+  401176:	48 8d 1d 83 2e 00 00 	lea    0x2e83(%rip),%rbx        # 404000 <ctor_count>
+  40117d:	4c 39 e3             	cmp    %r12,%rbx
+  401180:	74 08                	je     40118a <_start+0x50>
+  401182:	48 83 eb 08          	sub    $0x8,%rbx
+  401186:	ff 13                	call   *(%rbx)
+  401188:	eb f3                	jmp    40117d <_start+0x43>
+  40118a:	e8 6d 00 00 00       	call   4011fc <_fini>
+  40118f:	44 89 ef             	mov    %r13d,%edi
+  401192:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401197:	0f 05                	syscall
+
+0000000000401199 <run_forward>:
+  401199:	48 83 ec 08          	sub    $0x8,%rsp
+  40119d:	4c 39 e3             	cmp    %r12,%rbx
+  4011a0:	74 08                	je     4011aa <run_forward+0x11>
+  4011a2:	ff 13                	call   *(%rbx)
+  4011a4:	48 83 c3 08          	add    $0x8,%rbx
+  4011a8:	eb f3                	jmp    40119d <run_forward+0x4>
+  4011aa:	48 83 c4 08          	add    $0x8,%rsp
+  4011ae:	c3                   	ret
+
+00000000004011af <sys_write>:
+  4011af:	b8 01 00 00 00       	mov    $0x1,%eax
+  4011b4:	0f 05                	syscall
+  4011b6:	c3                   	ret
+
+00000000004011b7 <sys_exit>:
+  4011b7:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  4011bc:	0f 05                	syscall
+  4011be:	66 90                	xchg   %ax,%ax
+
+00000000004011c0 <early>:
+  4011c0:	48 63 05 39 2e 00 00 	movslq 0x2e39(%rip),%rax        # 404000 <ctor_count>
+  4011c7:	8d 50 01             	lea    0x1(%rax),%edx
+  4011ca:	89 15 30 2e 00 00    	mov    %edx,0x2e30(%rip)        # 404000 <ctor_count>
+  4011d0:	48 8d 15 39 2e 00 00 	lea    0x2e39(%rip),%rdx        # 404010 <ctor_log>
+  4011d7:	c6 04 02 61          	movb   $0x61,(%rdx,%rax,1)
+  4011db:	c3                   	ret
+  4011dc:	0f 1f 40 00          	nopl   0x0(%rax)
+
+00000000004011e0 <note>:
+  4011e0:	48 63 05 19 2e 00 00 	movslq 0x2e19(%rip),%rax        # 404000 <ctor_count>
+  4011e7:	8d 50 01             	lea    0x1(%rax),%edx
+  4011ea:	89 15 10 2e 00 00    	mov    %edx,0x2e10(%rip)        # 404000 <ctor_count>
+  4011f0:	48 8d 15 19 2e 00 00 	lea    0x2e19(%rip),%rdx        # 404010 <ctor_log>
+  4011f7:	40 88 3c 02          	mov    %dil,(%rdx,%rax,1)
+  4011fb:	c3                   	ret
+
+Disassembly of section .fini:
+
+00000000004011fc <_fini>:
+  4011fc:	50                   	push   %rax
+  4011fd:	58                   	pop    %rax
+  4011fe:	c3                   	ret

@@ -1,0 +1,54 @@
+
+
+Disassembly of section .text:
+
+0000000000001000 <_start>:
+    1000:	31 ed                	xor    %ebp,%ebp
+    1002:	e8 19 00 00 00       	call   1020 <main>
+    1007:	89 c7                	mov    %eax,%edi
+    1009:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    100e:	0f 05                	syscall
+
+0000000000001010 <sys_write>:
+    1010:	b8 01 00 00 00       	mov    $0x1,%eax
+    1015:	0f 05                	syscall
+    1017:	c3                   	ret
+
+0000000000001018 <sys_exit>:
+    1018:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    101d:	0f 05                	syscall
+    101f:	90                   	nop
+
+0000000000001020 <main>:
+    1020:	50                   	push   %rax
+    1021:	bf 05 00 00 00       	mov    $0x5,%edi
+    1026:	e8 15 00 00 00       	call   1040 <bump>
+    102b:	48 8d 05 de 2f 00 00 	lea    0x2fde(%rip),%rax        # 4010 <counter>
+    1032:	8b 00                	mov    (%rax),%eax
+    1034:	59                   	pop    %rcx
+    1035:	c3                   	ret
+    1036:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    103d:	00 00 00 
+
+0000000000001040 <bump>:
+    1040:	8b 05 ca 2f 00 00    	mov    0x2fca(%rip),%eax        # 4010 <counter>
+    1046:	01 f8                	add    %edi,%eax
+    1048:	89 05 c2 2f 00 00    	mov    %eax,0x2fc2(%rip)        # 4010 <counter>
+    104e:	c3                   	ret
+    104f:	90                   	nop
+
+0000000000001050 <sum>:
+    1050:	85 f6                	test   %esi,%esi
+    1052:	7e 1c                	jle    1070 <sum+0x20>
+    1054:	48 63 f6             	movslq %esi,%rsi
+    1057:	31 c0                	xor    %eax,%eax
+    1059:	48 8d 14 b7          	lea    (%rdi,%rsi,4),%rdx
+    105d:	0f 1f 00             	nopl   (%rax)
+    1060:	03 07                	add    (%rdi),%eax
+    1062:	48 83 c7 04          	add    $0x4,%rdi
+    1066:	48 39 d7             	cmp    %rdx,%rdi
+    1069:	75 f5                	jne    1060 <sum+0x10>
+    106b:	c3                   	ret
+    106c:	0f 1f 40 00          	nopl   0x0(%rax)
+    1070:	31 c0                	xor    %eax,%eax
+    1072:	c3                   	ret

@@ -1,0 +1,63 @@
+
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000:	50                   	push   %rax
+    1001:	58                   	pop    %rax
+    1002:	c3                   	ret
+
+Disassembly of section .text:
+
+0000000000001010 <main>:
+    1010:	0f be 05 ea ef ff ff 	movsbl -0x1016(%rip),%eax        # 1 <__executable_start+0x1>
+    1017:	c3                   	ret
+
+0000000000001018 <_start>:
+    1018:	31 ed                	xor    %ebp,%ebp
+    101a:	e8 e1 ff ff ff       	call   1000 <_init>
+    101f:	48 8d 1d aa 2e 00 00 	lea    0x2eaa(%rip),%rbx        # 3ed0 <_DYNAMIC>
+    1026:	4c 8d 25 a3 2e 00 00 	lea    0x2ea3(%rip),%r12        # 3ed0 <_DYNAMIC>
+    102d:	e8 45 00 00 00       	call   1077 <run_forward>
+    1032:	48 8d 1d 97 2e 00 00 	lea    0x2e97(%rip),%rbx        # 3ed0 <_DYNAMIC>
+    1039:	4c 8d 25 90 2e 00 00 	lea    0x2e90(%rip),%r12        # 3ed0 <_DYNAMIC>
+    1040:	e8 32 00 00 00       	call   1077 <run_forward>
+    1045:	e8 c6 ff ff ff       	call   1010 <main>
+    104a:	41 89 c5             	mov    %eax,%r13d
+    104d:	4c 8d 25 7c 2e 00 00 	lea    0x2e7c(%rip),%r12        # 3ed0 <_DYNAMIC>
+    1054:	48 8d 1d 75 2e 00 00 	lea    0x2e75(%rip),%rbx        # 3ed0 <_DYNAMIC>
+    105b:	4c 39 e3             	cmp    %r12,%rbx
+    105e:	74 08                	je     1068 <_start+0x50>
+    1060:	48 83 eb 08          	sub    $0x8,%rbx
+    1064:	ff 13                	call   *(%rbx)
+    1066:	eb f3                	jmp    105b <_start+0x43>
+    1068:	e8 2f 00 00 00       	call   109c <_fini>
+    106d:	44 89 ef             	mov    %r13d,%edi
+    1070:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    1075:	0f 05                	syscall
+
+0000000000001077 <run_forward>:
+    1077:	48 83 ec 08          	sub    $0x8,%rsp
+    107b:	4c 39 e3             	cmp    %r12,%rbx
+    107e:	74 08                	je     1088 <run_forward+0x11>
+    1080:	ff 13                	call   *(%rbx)
+    1082:	48 83 c3 08          	add    $0x8,%rbx
+    1086:	eb f3                	jmp    107b <run_forward+0x4>
+    1088:	48 83 c4 08          	add    $0x8,%rsp
+    108c:	c3                   	ret
+
+000000000000108d <sys_write>:
+    108d:	b8 01 00 00 00       	mov    $0x1,%eax
+    1092:	0f 05                	syscall
+    1094:	c3                   	ret
+
+0000000000001095 <sys_exit>:
+    1095:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    109a:	0f 05                	syscall
+
+Disassembly of section .fini:
+
+000000000000109c <_fini>:
+    109c:	50                   	push   %rax
+    109d:	58                   	pop    %rax
+    109e:	c3                   	ret

@@ -1,0 +1,103 @@
+
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000:	50                   	push   %rax
+    1001:	58                   	pop    %rax
+    1002:	c3                   	ret
+
+Disassembly of section .text:
+
+0000000000001010 <setup>:
+    1010:	83 05 e9 30 00 00 01 	addl   $0x1,0x30e9(%rip)        # 4100 <counter>
+    1017:	c3                   	ret
+    1018:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    101f:	00 
+
+0000000000001020 <main>:
+    1020:	48 83 ec 08          	sub    $0x8,%rsp
+    1024:	bf 01 00 00 00       	mov    $0x1,%edi
+    1029:	ba 05 00 00 00       	mov    $0x5,%edx
+    102e:	48 8d 35 cb 0f 00 00 	lea    0xfcb(%rip),%rsi        # 2000 <_fini+0xee7>
+    1035:	e8 84 00 00 00       	call   10be <sys_write>
+    103a:	8b 3d c0 30 00 00    	mov    0x30c0(%rip),%edi        # 4100 <counter>
+    1040:	48 83 c4 08          	add    $0x8,%rsp
+    1044:	e9 b7 00 00 00       	jmp    1100 <used_helper>
+
+0000000000001049 <_start>:
+    1049:	31 ed                	xor    %ebp,%ebp
+    104b:	e8 b0 ff ff ff       	call   1000 <_init>
+    1050:	48 8d 1d 51 2e 00 00 	lea    0x2e51(%rip),%rbx        # 3ea8 <__init_array_start>
+    1057:	4c 8d 25 4a 2e 00 00 	lea    0x2e4a(%rip),%r12        # 3ea8 <__init_array_start>
+    105e:	e8 45 00 00 00       	call   10a8 <run_forward>
+    1063:	48 8d 1d 3e 2e 00 00 	lea    0x2e3e(%rip),%rbx        # 3ea8 <__init_array_start>
+    106a:	4c 8d 25 3f 2e 00 00 	lea    0x2e3f(%rip),%r12        # 3eb0 <_DYNAMIC>
+    1071:	e8 32 00 00 00       	call   10a8 <run_forward>
+    1076:	e8 a5 ff ff ff       	call   1020 <main>
+    107b:	41 89 c5             	mov    %eax,%r13d
+    107e:	4c 8d 25 2b 2e 00 00 	lea    0x2e2b(%rip),%r12        # 3eb0 <_DYNAMIC>
+    1085:	48 8d 1d 24 2e 00 00 	lea    0x2e24(%rip),%rbx        # 3eb0 <_DYNAMIC>
+    108c:	4c 39 e3             	cmp    %r12,%rbx
+    108f:	74 08                	je     1099 <_start+0x50>
+    1091:	48 83 eb 08          	sub    $0x8,%rbx
+    1095:	ff 13                	call   *(%rbx)
+    1097:	eb f3                	jmp    108c <_start+0x43>
+    1099:	e8 7b 00 00 00       	call   1119 <_fini>
+    109e:	44 89 ef             	mov    %r13d,%edi
+    10a1:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    10a6:	0f 05                	syscall
+
+00000000000010a8 <run_forward>:
+    10a8:	48 83 ec 08          	sub    $0x8,%rsp
+    10ac:	4c 39 e3             	cmp    %r12,%rbx
+    10af:	74 08                	je     10b9 <run_forward+0x11>
+    10b1:	ff 13                	call   *(%rbx)
+    10b3:	48 83 c3 08          	add    $0x8,%rbx
+    10b7:	eb f3                	jmp    10ac <run_forward+0x4>
+    10b9:	48 83 c4 08          	add    $0x8,%rsp
+    10bd:	c3                   	ret
+
+00000000000010be <sys_write>:
+    10be:	b8 01 00 00 00       	mov    $0x1,%eax
+    10c3:	0f 05                	syscall
+    10c5:	c3                   	ret
+
+00000000000010c6 <sys_exit>:
+    10c6:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    10cb:	0f 05                	syscall
+    10cd:	0f 1f 00             	nopl   (%rax)
+
+00000000000010d0 <unused_function>:
+    10d0:	48 63 ff             	movslq %edi,%rdi
+    10d3:	48 8d 15 26 2f 00 00 	lea    0x2f26(%rip),%rdx        # 4000 <unused_table>
+    10da:	48 8d 05 25 0f 00 00 	lea    0xf25(%rip),%rax        # 2006 <spare>
+    10e1:	0f be 04 38          	movsbl (%rax,%rdi,1),%eax
+    10e5:	03 04 ba             	add    (%rdx,%rdi,4),%eax
+    10e8:	c3                   	ret
+    10e9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+00000000000010f0 <retained>:
+    10f0:	b8 07 00 00 00       	mov    $0x7,%eax
+    10f5:	c3                   	ret
+    10f6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    10fd:	00 00 00 
+
+0000000000001100 <used_helper>:
+    1100:	8d 04 bf             	lea    (%rdi,%rdi,4),%eax
+    1103:	01 c0                	add    %eax,%eax
+    1105:	c3                   	ret
+    1106:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    110d:	00 00 00 
+
+0000000000001110 <unused_helper>:
+    1110:	8b 05 f2 2f 00 00    	mov    0x2ff2(%rip),%eax        # 4108 <unused_data>
+    1116:	01 f8                	add    %edi,%eax
+    1118:	c3                   	ret
+
+Disassembly of section .fini:
+
+0000000000001119 <_fini>:
+    1119:	50                   	push   %rax
+    111a:	58                   	pop    %rax
+    111b:	c3                   	ret

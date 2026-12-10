@@ -1,0 +1,4 @@
+start.o
+use_count.common.o
+libmath.a
+(libmath.a)count.o

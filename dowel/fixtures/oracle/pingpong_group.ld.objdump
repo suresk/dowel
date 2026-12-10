@@ -1,0 +1,54 @@
+
+
+Disassembly of section .text:
+
+0000000000401000 <main>:
+  401000:	bf 04 00 00 00       	mov    $0x4,%edi
+  401005:	e9 26 00 00 00       	jmp    401030 <ping>
+
+000000000040100a <_start>:
+  40100a:	31 ed                	xor    %ebp,%ebp
+  40100c:	e8 ef ff ff ff       	call   401000 <main>
+  401011:	89 c7                	mov    %eax,%edi
+  401013:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401018:	0f 05                	syscall
+
+000000000040101a <sys_write>:
+  40101a:	b8 01 00 00 00       	mov    $0x1,%eax
+  40101f:	0f 05                	syscall
+  401021:	c3                   	ret
+
+0000000000401022 <sys_exit>:
+  401022:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401027:	0f 05                	syscall
+  401029:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000401030 <ping>:
+  401030:	85 ff                	test   %edi,%edi
+  401032:	7f 0c                	jg     401040 <ping+0x10>
+  401034:	31 c0                	xor    %eax,%eax
+  401036:	c3                   	ret
+  401037:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+  40103e:	00 00 
+  401040:	48 83 ec 08          	sub    $0x8,%rsp
+  401044:	83 ef 01             	sub    $0x1,%edi
+  401047:	e8 14 00 00 00       	call   401060 <pong>
+  40104c:	48 83 c4 08          	add    $0x8,%rsp
+  401050:	83 c0 01             	add    $0x1,%eax
+  401053:	c3                   	ret
+  401054:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40105b:	00 00 00 
+  40105e:	66 90                	xchg   %ax,%ax
+
+0000000000401060 <pong>:
+  401060:	e9 0b 00 00 00       	jmp    401070 <back>
+  401065:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40106c:	00 00 00 
+  40106f:	90                   	nop
+
+0000000000401070 <back>:
+  401070:	48 83 ec 08          	sub    $0x8,%rsp
+  401074:	e8 b7 ff ff ff       	call   401030 <ping>
+  401079:	48 83 c4 08          	add    $0x8,%rsp
+  40107d:	83 c0 01             	add    $0x1,%eax
+  401080:	c3                   	ret

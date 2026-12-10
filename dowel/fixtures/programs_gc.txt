@@ -1,0 +1,6 @@
+# Chapter 18: programs linked with --gc-sections. They are listed apart from
+# programs.txt because the earlier chapters' tests link every program there
+# with dowel's default options. Same format as programs.txt.
+gc: --gc-sections --print-gc-sections mini_crt1.o mini_crti.o gc_main.o gc_lib.o mini_crtn.o
+start_stop_gc: --gc-sections --print-gc-sections mini_crt1.o mini_crti.o items1.o items2.o mini_crtn.o
+gc_undef: --gc-sections start.o gc_undef.o

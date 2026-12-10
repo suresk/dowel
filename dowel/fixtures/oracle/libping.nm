@@ -1,0 +1,12 @@
+
+Archive index:
+ping in ping.o
+back in back.o
+
+ping.o:
+0000000000000000 T ping
+                 U pong
+
+back.o:
+0000000000000000 T back
+                 U ping

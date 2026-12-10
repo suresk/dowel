@@ -1,0 +1,11 @@
+
+Archive index:
+f in weak_a.o
+g in weak_b.o
+
+weak_a.o:
+0000000000000000 T f
+
+weak_b.o:
+                 U f
+0000000000000000 T g

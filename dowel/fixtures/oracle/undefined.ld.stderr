@@ -1,0 +1,5 @@
+ld: main.o: in function `main':
+main.c:(.text.startup+0xa): undefined reference to `bump'
+ld: main.c:(.text.startup+0x14): undefined reference to `bump'
+ld: main.c:(.text.startup+0x1a): undefined reference to `counter'
+ld: main.c:(.text.startup+0x20): undefined reference to `table'

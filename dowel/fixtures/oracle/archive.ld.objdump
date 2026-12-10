@@ -1,0 +1,52 @@
+
+
+Disassembly of section .text:
+
+0000000000401000 <main>:
+  401000:	53                   	push   %rbx
+  401001:	bf 03 00 00 00       	mov    $0x3,%edi
+  401006:	e8 35 00 00 00       	call   401040 <cube>
+  40100b:	89 c3                	mov    %eax,%ebx
+  40100d:	e8 3e 00 00 00       	call   401050 <long_named>
+  401012:	01 d8                	add    %ebx,%eax
+  401014:	5b                   	pop    %rbx
+  401015:	c3                   	ret
+
+0000000000401016 <_start>:
+  401016:	31 ed                	xor    %ebp,%ebp
+  401018:	e8 e3 ff ff ff       	call   401000 <main>
+  40101d:	89 c7                	mov    %eax,%edi
+  40101f:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401024:	0f 05                	syscall
+
+0000000000401026 <sys_write>:
+  401026:	b8 01 00 00 00       	mov    $0x1,%eax
+  40102b:	0f 05                	syscall
+  40102d:	c3                   	ret
+
+000000000040102e <sys_exit>:
+  40102e:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401033:	0f 05                	syscall
+  401035:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40103c:	00 00 00 
+  40103f:	90                   	nop
+
+0000000000401040 <cube>:
+  401040:	53                   	push   %rbx
+  401041:	89 fb                	mov    %edi,%ebx
+  401043:	e8 18 00 00 00       	call   401060 <square>
+  401048:	0f af c3             	imul   %ebx,%eax
+  40104b:	5b                   	pop    %rbx
+  40104c:	c3                   	ret
+  40104d:	0f 1f 00             	nopl   (%rax)
+
+0000000000401050 <long_named>:
+  401050:	b8 03 00 00 00       	mov    $0x3,%eax
+  401055:	c3                   	ret
+  401056:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40105d:	00 00 00 
+
+0000000000401060 <square>:
+  401060:	0f af ff             	imul   %edi,%edi
+  401063:	89 f8                	mov    %edi,%eax
+  401065:	c3                   	ret

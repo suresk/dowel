@@ -1,0 +1,82 @@
+
+
+Disassembly of section .text:
+
+0000000000001000 <main>:
+    1000:	53                   	push   %rbx
+    1001:	ba 07 00 00 00       	mov    $0x7,%edx
+    1006:	64 8b 04 25 b0 ff ff 	mov    %fs:0xffffffffffffffb0,%eax
+    100d:	ff 
+    100e:	bf 01 00 00 00       	mov    $0x1,%edi
+    1013:	48 c7 c3 e0 ff ff ff 	mov    $0xffffffffffffffe0,%rbx
+    101a:	48 c7 c6 b8 ff ff ff 	mov    $0xffffffffffffffb8,%rsi
+    1021:	64 48 c7 04 25 d8 ff 	movq   $0x5,%fs:0xffffffffffffffd8
+    1028:	ff ff 05 00 00 00 
+    102e:	64 48 03 34 25 00 00 	add    %fs:0x0,%rsi
+    1035:	00 00 
+    1037:	83 c0 01             	add    $0x1,%eax
+    103a:	64 89 04 25 b0 ff ff 	mov    %eax,%fs:0xffffffffffffffb0
+    1041:	ff 
+    1042:	48 98                	cltq
+    1044:	48 83 c0 05          	add    $0x5,%rax
+    1048:	64 48 89 43 10       	mov    %rax,%fs:0x10(%rbx)
+    104d:	e8 88 00 00 00       	call   10da <sys_write>
+    1052:	e8 99 00 00 00       	call   10f0 <bump>
+    1057:	89 c2                	mov    %eax,%edx
+    1059:	64 48 8b 04 25 d0 ff 	mov    %fs:0xffffffffffffffd0,%rax
+    1060:	ff ff 
+    1062:	64 03 43 10          	add    %fs:0x10(%rbx),%eax
+    1066:	01 d0                	add    %edx,%eax
+    1068:	5b                   	pop    %rbx
+    1069:	c3                   	ret
+
+000000000000106a <_start>:
+    106a:	31 ed                	xor    %ebp,%ebp
+    106c:	48 8d 35 8d ef ff ff 	lea    -0x1073(%rip),%rsi        # 0 <hits>
+    1073:	48 8b 5e 20          	mov    0x20(%rsi),%rbx
+    1077:	48 01 f3             	add    %rsi,%rbx
+    107a:	0f b7 4e 38          	movzwl 0x38(%rsi),%ecx
+    107e:	85 c9                	test   %ecx,%ecx
+    1080:	74 34                	je     10b6 <_start+0x4c>
+    1082:	83 3b 07             	cmpl   $0x7,(%rbx)
+    1085:	74 08                	je     108f <_start+0x25>
+    1087:	48 83 c3 38          	add    $0x38,%rbx
+    108b:	ff c9                	dec    %ecx
+    108d:	eb ef                	jmp    107e <_start+0x14>
+    108f:	48 8b 43 28          	mov    0x28(%rbx),%rax
+    1093:	48 8b 53 30          	mov    0x30(%rbx),%rdx
+    1097:	48 8d 44 10 ff       	lea    -0x1(%rax,%rdx,1),%rax
+    109c:	48 f7 da             	neg    %rdx
+    109f:	48 21 d0             	and    %rdx,%rax
+    10a2:	48 8d 3d 57 3f 00 00 	lea    0x3f57(%rip),%rdi        # 5000 <tcb>
+    10a9:	48 29 c7             	sub    %rax,%rdi
+    10ac:	48 8b 73 10          	mov    0x10(%rbx),%rsi
+    10b0:	48 8b 4b 20          	mov    0x20(%rbx),%rcx
+    10b4:	f3 a4                	rep movsb %ds:(%rsi),%es:(%rdi)
+    10b6:	48 8d 35 43 3f 00 00 	lea    0x3f43(%rip),%rsi        # 5000 <tcb>
+    10bd:	48 89 36             	mov    %rsi,(%rsi)
+    10c0:	bf 02 10 00 00       	mov    $0x1002,%edi
+    10c5:	b8 9e 00 00 00       	mov    $0x9e,%eax
+    10ca:	0f 05                	syscall
+    10cc:	e8 2f ff ff ff       	call   1000 <main>
+    10d1:	89 c7                	mov    %eax,%edi
+    10d3:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    10d8:	0f 05                	syscall
+
+00000000000010da <sys_write>:
+    10da:	b8 01 00 00 00       	mov    $0x1,%eax
+    10df:	0f 05                	syscall
+    10e1:	c3                   	ret
+
+00000000000010e2 <sys_exit>:
+    10e2:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    10e7:	0f 05                	syscall
+    10e9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+00000000000010f0 <bump>:
+    10f0:	64 8b 04 25 c0 ff ff 	mov    %fs:0xffffffffffffffc0,%eax
+    10f7:	ff 
+    10f8:	83 c0 01             	add    $0x1,%eax
+    10fb:	64 89 04 25 c0 ff ff 	mov    %eax,%fs:0xffffffffffffffc0
+    1102:	ff 
+    1103:	c3                   	ret

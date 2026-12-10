@@ -1,0 +1,57 @@
+
+
+Disassembly of section .init:
+
+0000000000401000 <_init>:
+  401000:	50                   	push   %rax
+  401001:	58                   	pop    %rax
+  401002:	c3                   	ret
+
+Disassembly of section .plt:
+
+0000000000401010 <__libc_start_main@plt-0x10>:
+  401010:	ff 35 da 2f 00 00    	push   0x2fda(%rip)        # 403ff0 <_GLOBAL_OFFSET_TABLE_+0x8>
+  401016:	ff 25 dc 2f 00 00    	jmp    *0x2fdc(%rip)        # 403ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
+  40101c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000401020 <__libc_start_main@plt>:
+  401020:	ff 25 da 2f 00 00    	jmp    *0x2fda(%rip)        # 404000 <__libc_start_main>
+  401026:	68 00 00 00 00       	push   $0x0
+  40102b:	e9 e0 ff ff ff       	jmp    401010 <_init+0x10>
+
+Disassembly of section .text:
+
+0000000000401030 <main>:
+  401030:	48 83 ec 08          	sub    $0x8,%rsp
+  401034:	48 8d 3d c5 0f 00 00 	lea    0xfc5(%rip),%rdi        # 402000 <_fini+0xf6d>
+  40103b:	ff 15 9f 2f 00 00    	call   *0x2f9f(%rip)        # 403fe0 <puts>
+  401041:	31 c0                	xor    %eax,%eax
+  401043:	48 83 3d d5 2f 00 00 	cmpq   $0x0,0x2fd5(%rip)        # 404020 <__environ>
+  40104a:	00 
+  40104b:	0f 95 c0             	setne  %al
+  40104e:	48 83 c4 08          	add    $0x8,%rsp
+  401052:	c3                   	ret
+
+0000000000401053 <_start>:
+  401053:	48 31 ed             	xor    %rbp,%rbp
+  401056:	48 89 e7             	mov    %rsp,%rdi
+  401059:	48 8d 35 10 2e 00 00 	lea    0x2e10(%rip),%rsi        # 403e70 <_DYNAMIC>
+  401060:	48 83 e4 f0          	and    $0xfffffffffffffff0,%rsp
+  401064:	e8 07 00 00 00       	call   401070 <_start_c>
+  401069:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000401070 <_start_c>:
+  401070:	8b 37                	mov    (%rdi),%esi
+  401072:	48 8d 57 08          	lea    0x8(%rdi),%rdx
+  401076:	49 c7 c0 93 10 40 00 	mov    $0x401093,%r8
+  40107d:	45 31 c9             	xor    %r9d,%r9d
+  401080:	48 c7 c1 00 10 40 00 	mov    $0x401000,%rcx
+  401087:	48 c7 c7 30 10 40 00 	mov    $0x401030,%rdi
+  40108e:	e9 8d ff ff ff       	jmp    401020 <__libc_start_main@plt>
+
+Disassembly of section .fini:
+
+0000000000401093 <_fini>:
+  401093:	50                   	push   %rax
+  401094:	58                   	pop    %rax
+  401095:	c3                   	ret

@@ -1,0 +1,52 @@
+
+
+Disassembly of section .text:
+
+0000000000001000 <main>:
+    1000:	48 83 ec 08          	sub    $0x8,%rsp
+    1004:	bf 05 00 00 00       	mov    $0x5,%edi
+    1009:	67 e8 31 00 00 00    	addr32 call 1040 <bump>
+    100f:	48 8d 05 fa 2f 00 00 	lea    0x2ffa(%rip),%rax        # 4010 <counter>
+    1016:	8b 00                	mov    (%rax),%eax
+    1018:	48 83 c4 08          	add    $0x8,%rsp
+    101c:	c3                   	ret
+
+000000000000101d <_start>:
+    101d:	31 ed                	xor    %ebp,%ebp
+    101f:	e8 dc ff ff ff       	call   1000 <main>
+    1024:	89 c7                	mov    %eax,%edi
+    1026:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    102b:	0f 05                	syscall
+
+000000000000102d <sys_write>:
+    102d:	b8 01 00 00 00       	mov    $0x1,%eax
+    1032:	0f 05                	syscall
+    1034:	c3                   	ret
+
+0000000000001035 <sys_exit>:
+    1035:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    103a:	0f 05                	syscall
+    103c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000001040 <bump>:
+    1040:	8b 05 ca 2f 00 00    	mov    0x2fca(%rip),%eax        # 4010 <counter>
+    1046:	01 f8                	add    %edi,%eax
+    1048:	89 05 c2 2f 00 00    	mov    %eax,0x2fc2(%rip)        # 4010 <counter>
+    104e:	c3                   	ret
+    104f:	90                   	nop
+
+0000000000001050 <sum>:
+    1050:	85 f6                	test   %esi,%esi
+    1052:	7e 1c                	jle    1070 <sum+0x20>
+    1054:	48 63 f6             	movslq %esi,%rsi
+    1057:	31 c0                	xor    %eax,%eax
+    1059:	48 8d 14 b7          	lea    (%rdi,%rsi,4),%rdx
+    105d:	0f 1f 00             	nopl   (%rax)
+    1060:	03 07                	add    (%rdi),%eax
+    1062:	48 83 c7 04          	add    $0x4,%rdi
+    1066:	48 39 d7             	cmp    %rdx,%rdi
+    1069:	75 f5                	jne    1060 <sum+0x10>
+    106b:	c3                   	ret
+    106c:	0f 1f 40 00          	nopl   0x0(%rax)
+    1070:	31 c0                	xor    %eax,%eax
+    1072:	c3                   	ret

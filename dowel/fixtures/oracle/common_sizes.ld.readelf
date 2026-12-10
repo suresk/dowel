@@ -1,0 +1,69 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x40101e
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          8800 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         5
+  Size of section headers:           64 (bytes)
+  Number of section headers:         8
+  Section header string table index: 7
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000401000 001000 000051 00  AX  0   0 16
+  [ 2] .eh_frame         PROGBITS        0000000000402000 002000 000044 00   A  0   0  8
+  [ 3] .bss              NOBITS          0000000000403000 003000 000040 00  WA  0   0 32
+  [ 4] .comment          PROGBITS        0000000000000000 002044 000027 01  MS  0   0  1
+  [ 5] .symtab           SYMTAB          0000000000000000 002070 000150 18      6   4  8
+  [ 6] .strtab           STRTAB          0000000000000000 0021c0 000060 00      0   0  1
+  [ 7] .shstrtab         STRTAB          0000000000000000 002220 000039 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x000158 0x000158 R   0x1000
+  LOAD           0x001000 0x0000000000401000 0x0000000000401000 0x000051 0x000051 R E 0x1000
+  LOAD           0x002000 0x0000000000402000 0x0000000000402000 0x000044 0x000044 R   0x1000
+  LOAD           0x000000 0x0000000000403000 0x0000000000403000 0x000000 0x000040 RW  0x1000
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .text 
+   02     .eh_frame 
+   03     .bss 
+   04     
+
+Symbol table '.symtab' contains 14 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS common1.c
+     2: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS common3.c
+     3: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS common2.c
+     4: 000000000040102e     8 FUNC    GLOBAL DEFAULT    1 sys_write
+     5: 000000000040101e    16 FUNC    GLOBAL DEFAULT    1 _start
+     6: 0000000000403000     4 OBJECT  GLOBAL DEFAULT    3 shared
+     7: 0000000000403000     0 NOTYPE  GLOBAL DEFAULT    3 __bss_start
+     8: 0000000000401000    30 FUNC    GLOBAL DEFAULT    1 main
+     9: 0000000000401040    17 FUNC    GLOBAL DEFAULT    1 grow
+    10: 0000000000403000     0 NOTYPE  GLOBAL DEFAULT    3 _edata
+    11: 0000000000403040     0 NOTYPE  GLOBAL DEFAULT    3 _end
+    12: 0000000000403020    32 OBJECT  GLOBAL DEFAULT    3 wide
+    13: 0000000000401036     7 FUNC    GLOBAL DEFAULT    1 sys_exit

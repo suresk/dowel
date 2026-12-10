@@ -1,0 +1,5 @@
+ld: removing unused section '.text.unused_function' in file 'gc_main.o'
+ld: removing unused section '.rodata.spare' in file 'gc_main.o'
+ld: removing unused section '.data.unused_table' in file 'gc_main.o'
+ld: removing unused section '.text.unused_helper' in file 'gc_lib.o'
+ld: removing unused section '.data.unused_data' in file 'gc_lib.o'

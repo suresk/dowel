@@ -1,0 +1,52 @@
+
+
+Disassembly of section .text:
+
+0000000000001000 <main>:
+    1000:	53                   	push   %rbx
+    1001:	bf 03 00 00 00       	mov    $0x3,%edi
+    1006:	e8 35 00 00 00       	call   1040 <cube>
+    100b:	89 c3                	mov    %eax,%ebx
+    100d:	e8 3e 00 00 00       	call   1050 <long_named>
+    1012:	01 d8                	add    %ebx,%eax
+    1014:	5b                   	pop    %rbx
+    1015:	c3                   	ret
+
+0000000000001016 <_start>:
+    1016:	31 ed                	xor    %ebp,%ebp
+    1018:	e8 e3 ff ff ff       	call   1000 <main>
+    101d:	89 c7                	mov    %eax,%edi
+    101f:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    1024:	0f 05                	syscall
+
+0000000000001026 <sys_write>:
+    1026:	b8 01 00 00 00       	mov    $0x1,%eax
+    102b:	0f 05                	syscall
+    102d:	c3                   	ret
+
+000000000000102e <sys_exit>:
+    102e:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    1033:	0f 05                	syscall
+    1035:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    103c:	00 00 00 
+    103f:	90                   	nop
+
+0000000000001040 <cube>:
+    1040:	53                   	push   %rbx
+    1041:	89 fb                	mov    %edi,%ebx
+    1043:	e8 18 00 00 00       	call   1060 <square>
+    1048:	0f af c3             	imul   %ebx,%eax
+    104b:	5b                   	pop    %rbx
+    104c:	c3                   	ret
+    104d:	0f 1f 00             	nopl   (%rax)
+
+0000000000001050 <long_named>:
+    1050:	b8 03 00 00 00       	mov    $0x3,%eax
+    1055:	c3                   	ret
+    1056:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    105d:	00 00 00 
+
+0000000000001060 <square>:
+    1060:	0f af ff             	imul   %edi,%edi
+    1063:	89 f8                	mov    %edi,%eax
+    1065:	c3                   	ret

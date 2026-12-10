@@ -1,0 +1,103 @@
+
+
+Disassembly of section .init:
+
+0000000000401000 <_init>:
+  401000:	50                   	push   %rax
+  401001:	58                   	pop    %rax
+  401002:	c3                   	ret
+
+Disassembly of section .text:
+
+0000000000401010 <setup>:
+  401010:	83 05 e9 30 00 00 01 	addl   $0x1,0x30e9(%rip)        # 404100 <counter>
+  401017:	c3                   	ret
+  401018:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  40101f:	00 
+
+0000000000401020 <main>:
+  401020:	48 83 ec 08          	sub    $0x8,%rsp
+  401024:	bf 01 00 00 00       	mov    $0x1,%edi
+  401029:	ba 05 00 00 00       	mov    $0x5,%edx
+  40102e:	48 8d 35 cb 0f 00 00 	lea    0xfcb(%rip),%rsi        # 402000 <_fini+0xee7>
+  401035:	e8 84 00 00 00       	call   4010be <sys_write>
+  40103a:	8b 3d c0 30 00 00    	mov    0x30c0(%rip),%edi        # 404100 <counter>
+  401040:	48 83 c4 08          	add    $0x8,%rsp
+  401044:	e9 b7 00 00 00       	jmp    401100 <used_helper>
+
+0000000000401049 <_start>:
+  401049:	31 ed                	xor    %ebp,%ebp
+  40104b:	e8 b0 ff ff ff       	call   401000 <_init>
+  401050:	48 8d 1d a1 2f 00 00 	lea    0x2fa1(%rip),%rbx        # 403ff8 <__init_array_start>
+  401057:	4c 8d 25 9a 2f 00 00 	lea    0x2f9a(%rip),%r12        # 403ff8 <__init_array_start>
+  40105e:	e8 45 00 00 00       	call   4010a8 <run_forward>
+  401063:	48 8d 1d 8e 2f 00 00 	lea    0x2f8e(%rip),%rbx        # 403ff8 <__init_array_start>
+  40106a:	4c 8d 25 8f 2f 00 00 	lea    0x2f8f(%rip),%r12        # 404000 <unused_table>
+  401071:	e8 32 00 00 00       	call   4010a8 <run_forward>
+  401076:	e8 a5 ff ff ff       	call   401020 <main>
+  40107b:	41 89 c5             	mov    %eax,%r13d
+  40107e:	4c 8d 25 7b 2f 00 00 	lea    0x2f7b(%rip),%r12        # 404000 <unused_table>
+  401085:	48 8d 1d 74 2f 00 00 	lea    0x2f74(%rip),%rbx        # 404000 <unused_table>
+  40108c:	4c 39 e3             	cmp    %r12,%rbx
+  40108f:	74 08                	je     401099 <_start+0x50>
+  401091:	48 83 eb 08          	sub    $0x8,%rbx
+  401095:	ff 13                	call   *(%rbx)
+  401097:	eb f3                	jmp    40108c <_start+0x43>
+  401099:	e8 7b 00 00 00       	call   401119 <_fini>
+  40109e:	44 89 ef             	mov    %r13d,%edi
+  4010a1:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  4010a6:	0f 05                	syscall
+
+00000000004010a8 <run_forward>:
+  4010a8:	48 83 ec 08          	sub    $0x8,%rsp
+  4010ac:	4c 39 e3             	cmp    %r12,%rbx
+  4010af:	74 08                	je     4010b9 <run_forward+0x11>
+  4010b1:	ff 13                	call   *(%rbx)
+  4010b3:	48 83 c3 08          	add    $0x8,%rbx
+  4010b7:	eb f3                	jmp    4010ac <run_forward+0x4>
+  4010b9:	48 83 c4 08          	add    $0x8,%rsp
+  4010bd:	c3                   	ret
+
+00000000004010be <sys_write>:
+  4010be:	b8 01 00 00 00       	mov    $0x1,%eax
+  4010c3:	0f 05                	syscall
+  4010c5:	c3                   	ret
+
+00000000004010c6 <sys_exit>:
+  4010c6:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  4010cb:	0f 05                	syscall
+  4010cd:	0f 1f 00             	nopl   (%rax)
+
+00000000004010d0 <unused_function>:
+  4010d0:	48 63 ff             	movslq %edi,%rdi
+  4010d3:	48 8d 15 26 2f 00 00 	lea    0x2f26(%rip),%rdx        # 404000 <unused_table>
+  4010da:	48 8d 05 25 0f 00 00 	lea    0xf25(%rip),%rax        # 402006 <spare>
+  4010e1:	0f be 04 38          	movsbl (%rax,%rdi,1),%eax
+  4010e5:	03 04 ba             	add    (%rdx,%rdi,4),%eax
+  4010e8:	c3                   	ret
+  4010e9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+00000000004010f0 <retained>:
+  4010f0:	b8 07 00 00 00       	mov    $0x7,%eax
+  4010f5:	c3                   	ret
+  4010f6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  4010fd:	00 00 00 
+
+0000000000401100 <used_helper>:
+  401100:	8d 04 bf             	lea    (%rdi,%rdi,4),%eax
+  401103:	01 c0                	add    %eax,%eax
+  401105:	c3                   	ret
+  401106:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40110d:	00 00 00 
+
+0000000000401110 <unused_helper>:
+  401110:	8b 05 f2 2f 00 00    	mov    0x2ff2(%rip),%eax        # 404108 <unused_data>
+  401116:	01 f8                	add    %edi,%eax
+  401118:	c3                   	ret
+
+Disassembly of section .fini:
+
+0000000000401119 <_fini>:
+  401119:	50                   	push   %rax
+  40111a:	58                   	pop    %rax
+  40111b:	c3                   	ret

@@ -1,0 +1,88 @@
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	31 ed                	xor    %ebp,%ebp
+  401002:	48 8d 35 f7 ef ff ff 	lea    -0x1009(%rip),%rsi        # 400000 <__ehdr_start>
+  401009:	48 8b 5e 20          	mov    0x20(%rsi),%rbx
+  40100d:	48 01 f3             	add    %rsi,%rbx
+  401010:	0f b7 4e 38          	movzwl 0x38(%rsi),%ecx
+  401014:	85 c9                	test   %ecx,%ecx
+  401016:	74 34                	je     40104c <_start+0x4c>
+  401018:	83 3b 07             	cmpl   $0x7,(%rbx)
+  40101b:	74 08                	je     401025 <_start+0x25>
+  40101d:	48 83 c3 38          	add    $0x38,%rbx
+  401021:	ff c9                	dec    %ecx
+  401023:	eb ef                	jmp    401014 <_start+0x14>
+  401025:	48 8b 43 28          	mov    0x28(%rbx),%rax
+  401029:	48 8b 53 30          	mov    0x30(%rbx),%rdx
+  40102d:	48 8d 44 10 ff       	lea    -0x1(%rax,%rdx,1),%rax
+  401032:	48 f7 da             	neg    %rdx
+  401035:	48 21 d0             	and    %rdx,%rax
+  401038:	48 8d 3d c1 3f 00 00 	lea    0x3fc1(%rip),%rdi        # 405000 <tcb>
+  40103f:	48 29 c7             	sub    %rax,%rdi
+  401042:	48 8b 73 10          	mov    0x10(%rbx),%rsi
+  401046:	48 8b 4b 20          	mov    0x20(%rbx),%rcx
+  40104a:	f3 a4                	rep movsb %ds:(%rsi),%es:(%rdi)
+  40104c:	48 8d 35 ad 3f 00 00 	lea    0x3fad(%rip),%rsi        # 405000 <tcb>
+  401053:	48 89 36             	mov    %rsi,(%rsi)
+  401056:	bf 02 10 00 00       	mov    $0x1002,%edi
+  40105b:	b8 9e 00 00 00       	mov    $0x9e,%eax
+  401060:	0f 05                	syscall
+  401062:	e8 19 00 00 00       	call   401080 <main>
+  401067:	89 c7                	mov    %eax,%edi
+  401069:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  40106e:	0f 05                	syscall
+
+0000000000401070 <sys_write>:
+  401070:	b8 01 00 00 00       	mov    $0x1,%eax
+  401075:	0f 05                	syscall
+  401077:	c3                   	ret
+
+0000000000401078 <sys_exit>:
+  401078:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  40107d:	0f 05                	syscall
+  40107f:	90                   	nop
+
+0000000000401080 <main>:
+  401080:	41 56                	push   %r14
+  401082:	53                   	push   %rbx
+  401083:	50                   	push   %rax
+  401084:	66 66 66 64 48 8b 04 	data16 data16 data16 mov %fs:0x0,%rax
+  40108b:	25 00 00 00 00 
+  401090:	48 63 98 c0 ff ff ff 	movslq -0x40(%rax),%rbx
+  401097:	8d 4b 01             	lea    0x1(%rbx),%ecx
+  40109a:	89 88 c0 ff ff ff    	mov    %ecx,-0x40(%rax)
+  4010a0:	48 83 c3 06          	add    $0x6,%rbx
+  4010a4:	64 48 8b 04 25 00 00 	mov    %fs:0x0,%rax
+  4010ab:	00 00 
+  4010ad:	48 8d 80 e0 ff ff ff 	lea    -0x20(%rax),%rax
+  4010b4:	49 89 c6             	mov    %rax,%r14
+  4010b7:	48 89 58 10          	mov    %rbx,0x10(%rax)
+  4010bb:	64 48 8b 04 25 00 00 	mov    %fs:0x0,%rax
+  4010c2:	00 00 
+  4010c4:	48 8d 80 c8 ff ff ff 	lea    -0x38(%rax),%rax
+  4010cb:	ba 07 00 00 00       	mov    $0x7,%edx
+  4010d0:	bf 01 00 00 00       	mov    $0x1,%edi
+  4010d5:	48 89 c6             	mov    %rax,%rsi
+  4010d8:	e8 93 ff ff ff       	call   401070 <sys_write>
+  4010dd:	e8 0e 00 00 00       	call   4010f0 <bump>
+  4010e2:	41 03 46 10          	add    0x10(%r14),%eax
+  4010e6:	48 83 c4 08          	add    $0x8,%rsp
+  4010ea:	5b                   	pop    %rbx
+  4010eb:	41 5e                	pop    %r14
+  4010ed:	c3                   	ret
+  4010ee:	66 90                	xchg   %ax,%ax
+
+00000000004010f0 <bump>:
+  4010f0:	48 83 ec 08          	sub    $0x8,%rsp
+  4010f4:	64 48 8b 04 25 00 00 	mov    %fs:0x0,%rax
+  4010fb:	00 00 
+  4010fd:	48 8d 80 d0 ff ff ff 	lea    -0x30(%rax),%rax
+  401104:	48 89 c2             	mov    %rax,%rdx
+  401107:	8b 00                	mov    (%rax),%eax
+  401109:	83 c0 01             	add    $0x1,%eax
+  40110c:	89 02                	mov    %eax,(%rdx)
+  40110e:	48 83 c4 08          	add    $0x8,%rsp
+  401112:	c3                   	ret

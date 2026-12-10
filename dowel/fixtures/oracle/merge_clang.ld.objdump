@@ -1,0 +1,72 @@
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	31 ed                	xor    %ebp,%ebp
+  401002:	e8 29 00 00 00       	call   401030 <main>
+  401007:	89 c7                	mov    %eax,%edi
+  401009:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  40100e:	0f 05                	syscall
+
+0000000000401010 <sys_write>:
+  401010:	b8 01 00 00 00       	mov    $0x1,%eax
+  401015:	0f 05                	syscall
+  401017:	c3                   	ret
+
+0000000000401018 <sys_exit>:
+  401018:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  40101d:	0f 05                	syscall
+  40101f:	90                   	nop
+
+0000000000401020 <scaled>:
+  401020:	f2 0f 59 05 d8 0f 00 	mulsd  0xfd8(%rip),%xmm0        # 402000 <other+0xf70>
+  401027:	00 
+  401028:	f2 0f 2c c0          	cvttsd2si %xmm0,%eax
+  40102c:	c3                   	ret
+  40102d:	0f 1f 00             	nopl   (%rax)
+
+0000000000401030 <main>:
+  401030:	53                   	push   %rbx
+  401031:	be 08 20 40 00       	mov    $0x402008,%esi
+  401036:	ba 0d 00 00 00       	mov    $0xd,%edx
+  40103b:	bf 01 00 00 00       	mov    $0x1,%edi
+  401040:	e8 cb ff ff ff       	call   401010 <sys_write>
+  401045:	be 0f 20 40 00       	mov    $0x40200f,%esi
+  40104a:	ba 06 00 00 00       	mov    $0x6,%edx
+  40104f:	bf 01 00 00 00       	mov    $0x1,%edi
+  401054:	e8 b7 ff ff ff       	call   401010 <sys_write>
+  401059:	be 16 20 40 00       	mov    $0x402016,%esi
+  40105e:	ba 34 00 00 00       	mov    $0x34,%edx
+  401063:	bf 01 00 00 00       	mov    $0x1,%edi
+  401068:	e8 a3 ff ff ff       	call   401010 <sys_write>
+  40106d:	f2 0f 10 05 8b 1f 00 	movsd  0x1f8b(%rip),%xmm0        # 403000 <input>
+  401074:	00 
+  401075:	f2 0f 10 0d 83 0f 00 	movsd  0xf83(%rip),%xmm1        # 402000 <other+0xf70>
+  40107c:	00 
+  40107d:	f2 0f 59 c8          	mulsd  %xmm0,%xmm1
+  401081:	f2 0f 2c d9          	cvttsd2si %xmm1,%ebx
+  401085:	e8 06 00 00 00       	call   401090 <other>
+  40108a:	01 d8                	add    %ebx,%eax
+  40108c:	5b                   	pop    %rbx
+  40108d:	c3                   	ret
+  40108e:	66 90                	xchg   %ax,%ax
+
+0000000000401090 <other>:
+  401090:	50                   	push   %rax
+  401091:	f2 0f 11 04 24       	movsd  %xmm0,(%rsp)
+  401096:	be 08 20 40 00       	mov    $0x402008,%esi
+  40109b:	ba 0d 00 00 00       	mov    $0xd,%edx
+  4010a0:	bf 01 00 00 00       	mov    $0x1,%edi
+  4010a5:	e8 66 ff ff ff       	call   401010 <sys_write>
+  4010aa:	be 16 20 40 00       	mov    $0x402016,%esi
+  4010af:	ba 34 00 00 00       	mov    $0x34,%edx
+  4010b4:	bf 01 00 00 00       	mov    $0x1,%edi
+  4010b9:	e8 52 ff ff ff       	call   401010 <sys_write>
+  4010be:	f2 0f 10 04 24       	movsd  (%rsp),%xmm0
+  4010c3:	f2 0f 59 05 35 0f 00 	mulsd  0xf35(%rip),%xmm0        # 402000 <other+0xf70>
+  4010ca:	00 
+  4010cb:	f2 0f 2c c0          	cvttsd2si %xmm0,%eax
+  4010cf:	83 c0 01             	add    $0x1,%eax
+  4010d2:	59                   	pop    %rcx
+  4010d3:	c3                   	ret

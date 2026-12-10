@@ -1,0 +1,49 @@
+
+
+Disassembly of section .text:
+
+0000000000401000 <main>:
+  401000:	b8 2a 00 00 00       	mov    $0x2a,%eax
+  401005:	c3                   	ret
+
+0000000000401006 <_start>:
+  401006:	31 ed                	xor    %ebp,%ebp
+  401008:	e8 f3 ff ff ff       	call   401000 <main>
+  40100d:	89 c7                	mov    %eax,%edi
+  40100f:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401014:	0f 05                	syscall
+
+0000000000401016 <sys_write>:
+  401016:	b8 01 00 00 00       	mov    $0x1,%eax
+  40101b:	0f 05                	syscall
+  40101d:	c3                   	ret
+
+000000000040101e <sys_exit>:
+  40101e:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401023:	0f 05                	syscall
+  401025:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40102c:	00 00 00 
+  40102f:	90                   	nop
+
+0000000000401030 <bump>:
+  401030:	8b 05 da 1f 00 00    	mov    0x1fda(%rip),%eax        # 403010 <counter>
+  401036:	01 f8                	add    %edi,%eax
+  401038:	89 05 d2 1f 00 00    	mov    %eax,0x1fd2(%rip)        # 403010 <counter>
+  40103e:	c3                   	ret
+  40103f:	90                   	nop
+
+0000000000401040 <sum>:
+  401040:	85 f6                	test   %esi,%esi
+  401042:	7e 1c                	jle    401060 <sum+0x20>
+  401044:	48 63 f6             	movslq %esi,%rsi
+  401047:	31 c0                	xor    %eax,%eax
+  401049:	48 8d 14 b7          	lea    (%rdi,%rsi,4),%rdx
+  40104d:	0f 1f 00             	nopl   (%rax)
+  401050:	03 07                	add    (%rdi),%eax
+  401052:	48 83 c7 04          	add    $0x4,%rdi
+  401056:	48 39 d7             	cmp    %rdx,%rdi
+  401059:	75 f5                	jne    401050 <sum+0x10>
+  40105b:	c3                   	ret
+  40105c:	0f 1f 40 00          	nopl   0x0(%rax)
+  401060:	31 c0                	xor    %eax,%eax
+  401062:	c3                   	ret

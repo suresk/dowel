@@ -1,0 +1,80 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x401000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          13000 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         7
+  Size of section headers:           64 (bytes)
+  Number of section headers:         10
+  Section header string table index: 9
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000401000 001000 000113 00  AX  0   0 16
+  [ 2] .eh_frame         X86_64_UNWIND   0000000000402000 002000 000058 00   A  0   0  8
+  [ 3] .tdata            PROGBITS        0000000000403fe0 002fe0 000014 00 WAT  0   0 16
+  [ 4] .tbss             NOBITS          0000000000404000 002ff4 000020 00 WAT  0   0 16
+  [ 5] .bss              NOBITS          0000000000404000 002ff4 001040 00  WA  0   0 64
+  [ 6] .comment          PROGBITS        0000000000000000 002ff4 000043 01  MS  0   0  1
+  [ 7] .symtab           SYMTAB          0000000000000000 003038 0001c8 18      8   8  8
+  [ 8] .strtab           STRTAB          0000000000000000 003200 000080 00      0   0  1
+  [ 9] .shstrtab         STRTAB          0000000000000000 003280 000046 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x0001c8 0x0001c8 R   0x1000
+  LOAD           0x001000 0x0000000000401000 0x0000000000401000 0x000113 0x000113 R E 0x1000
+  LOAD           0x002000 0x0000000000402000 0x0000000000402000 0x000058 0x000058 R   0x1000
+  LOAD           0x002fe0 0x0000000000403fe0 0x0000000000403fe0 0x000014 0x001060 RW  0x1000
+  TLS            0x002fe0 0x0000000000403fe0 0x0000000000403fe0 0x000014 0x000040 R   0x10
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x002fe0 0x0000000000403fe0 0x0000000000403fe0 0x000014 0x000020 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .text 
+   02     .eh_frame 
+   03     .tdata .bss 
+   04     .tdata .tbss 
+   05     
+   06     .tdata 
+
+Symbol table '.symtab' contains 19 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start_tls.o
+     2: 0000000000405000     0 NOTYPE  LOCAL  DEFAULT    5 tcb
+     3: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS tls_main.c
+     4: 0000000000000000     4 TLS     LOCAL  DEFAULT    3 hits
+     5: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS tls_lib.c
+     6: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS 
+     7: 0000000000400000     0 NOTYPE  LOCAL  DEFAULT    1 __ehdr_start
+     8: 0000000000000020    32 TLS     GLOBAL DEFAULT    4 table
+     9: 0000000000401070     8 FUNC    GLOBAL DEFAULT    1 sys_write
+    10: 0000000000401000   112 FUNC    GLOBAL DEFAULT    1 _start
+    11: 0000000000000010     4 TLS     GLOBAL DEFAULT    3 counter
+    12: 0000000000404000     0 NOTYPE  GLOBAL DEFAULT    5 __bss_start
+    13: 0000000000401080   110 FUNC    GLOBAL DEFAULT    1 main
+    14: 0000000000404000     0 NOTYPE  GLOBAL DEFAULT    5 _edata
+    15: 0000000000405040     0 NOTYPE  GLOBAL DEFAULT    5 _end
+    16: 0000000000401078     7 FUNC    GLOBAL DEFAULT    1 sys_exit
+    17: 00000000004010f0    35 FUNC    GLOBAL DEFAULT    1 bump
+    18: 0000000000000008     8 TLS     GLOBAL DEFAULT    3 word

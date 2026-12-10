@@ -1,0 +1,40 @@
+
+
+Disassembly of section .plt:
+
+0000000000001000 <.plt>:
+    1000:	ff 35 ea 2f 00 00    	push   0x2fea(%rip)        # 3ff0 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1006:	ff 25 ec 2f 00 00    	jmp    *0x2fec(%rip)        # 3ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
+    100c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+Disassembly of section .plt.got:
+
+0000000000001010 <.plt.got>:
+    1010:	ff 25 cb 2f 00 00    	jmp    *0x2fcb(%rip)        # 3fe1 <_DYNAMIC+0xf1>
+    1016:	66 90                	xchg   %ax,%ax
+
+Disassembly of section .text:
+
+0000000000001020 <main>:
+    1020:	48 83 3d b8 2f 00 00 	cmpq   $0x0,0x2fb8(%rip)        # 3fe0 <_DYNAMIC+0xf0>
+    1027:	00 
+    1028:	74 05                	je     102f <main+0xf>
+    102a:	e9 e1 ff ff ff       	jmp    1010 <main-0x10>
+    102f:	b8 07 00 00 00       	mov    $0x7,%eax
+    1034:	c3                   	ret
+
+0000000000001035 <_start>:
+    1035:	31 ed                	xor    %ebp,%ebp
+    1037:	e8 e4 ff ff ff       	call   1020 <main>
+    103c:	89 c7                	mov    %eax,%edi
+    103e:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    1043:	0f 05                	syscall
+
+0000000000001045 <sys_write>:
+    1045:	b8 01 00 00 00       	mov    $0x1,%eax
+    104a:	0f 05                	syscall
+    104c:	c3                   	ret
+
+000000000000104d <sys_exit>:
+    104d:	b8 3c 00 00 00       	mov    $0x3c,%eax
+    1052:	0f 05                	syscall

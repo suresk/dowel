@@ -1,0 +1,81 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          1136 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         15
+  Section header string table index: 14
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000000000 000040 000014 00  AX  0   0 16
+  [ 2] .data             PROGBITS        0000000000000000 000054 000008 00  WA  0   0  4
+  [ 3] .bss              NOBITS          0000000000000000 000060 002000 00  WA  0   0 32
+  [ 4] .text.startup     PROGBITS        0000000000000000 000060 000035 00  AX  0   0 16
+  [ 5] .rela.text.startup RELA            0000000000000000 0002b8 000090 18   I 12   4  8
+  [ 6] .data.rel.local   PROGBITS        0000000000000000 0000a0 000020 00  WA  0   0 16
+  [ 7] .rela.data.rel.local RELA            0000000000000000 000348 000060 18   I 12   6  8
+  [ 8] .comment          PROGBITS        0000000000000000 0000c0 000028 01  MS  0   0  1
+  [ 9] .note.GNU-stack   PROGBITS        0000000000000000 0000e8 000000 00      0   0  1
+  [10] .eh_frame         PROGBITS        0000000000000000 0000e8 000060 00   A  0   0  8
+  [11] .rela.eh_frame    RELA            0000000000000000 0003a8 000048 18   I 12  10  8
+  [12] .symtab           SYMTAB          0000000000000000 000148 000138 18     13   8  8
+  [13] .strtab           STRTAB          0000000000000000 000280 000032 00      0   0  1
+  [14] .shstrtab         STRTAB          0000000000000000 0003f0 00007c 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)
+
+Relocation section '.rela.text.startup' at offset 0x2b8 contains 6 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000003  0000000900000002 R_X86_64_PC32          0000000000000010 pointers - 4
+000000000000000a  0000000300000002 R_X86_64_PC32          0000000000000000 .bss + 1ffa
+0000000000000013  0000000a00000002 R_X86_64_PC32          0000000000000000 ops - 4
+000000000000001c  0000000900000002 R_X86_64_PC32          0000000000000010 pointers + 4
+0000000000000024  0000000a00000002 R_X86_64_PC32          0000000000000000 ops + 4
+000000000000002b  0000000300000002 R_X86_64_PC32          0000000000000000 .bss + 1ffb
+
+Relocation section '.rela.data.rel.local' at offset 0x348 contains 4 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000000  0000000200000001 R_X86_64_64            0000000000000000 .text + 0
+0000000000000008  0000000200000001 R_X86_64_64            0000000000000000 .text + 10
+0000000000000010  0000000b00000001 R_X86_64_64            0000000000000004 a + 0
+0000000000000018  0000000c00000001 R_X86_64_64            0000000000000000 b + 0
+
+Relocation section '.rela.eh_frame' at offset 0x3a8 contains 3 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000020  0000000200000002 R_X86_64_PC32          0000000000000000 .text + 0
+0000000000000034  0000000200000002 R_X86_64_PC32          0000000000000000 .text + 10
+0000000000000048  0000000600000002 R_X86_64_PC32          0000000000000000 .text.startup + 0
+
+Symbol table '.symtab' contains 13 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS data.c
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    1 .text
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    3 .bss
+     4: 0000000000000000     4 FUNC    LOCAL  DEFAULT    1 twice
+     5: 0000000000000010     4 FUNC    LOCAL  DEFAULT    1 thrice
+     6: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .text.startup
+     7: 0000000000000000  8192 OBJECT  LOCAL  DEFAULT    3 buffer
+     8: 0000000000000000    53 FUNC    GLOBAL DEFAULT    4 main
+     9: 0000000000000010    16 OBJECT  GLOBAL DEFAULT    6 pointers
+    10: 0000000000000000    16 OBJECT  GLOBAL DEFAULT    6 ops
+    11: 0000000000000004     4 OBJECT  GLOBAL DEFAULT    2 a
+    12: 0000000000000000     4 OBJECT  GLOBAL DEFAULT    2 b

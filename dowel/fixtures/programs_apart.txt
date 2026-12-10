@@ -1,0 +1,4 @@
+# Programs dowel deliberately links differently from GNU ld, each named by a
+# test, kept apart from programs.txt because the earlier chapters' tests
+# expect every program there to come out as ld's. Same format as programs.txt.
+defines_end: mini_crt1.o mini_crti.o defines_end.o mini_crtn.o

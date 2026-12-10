@@ -1,0 +1,100 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x1039
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          13416 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         7
+  Size of section headers:           64 (bytes)
+  Number of section headers:         17
+  Section header string table index: 16
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .hash             HASH            00000000000001c8 0001c8 000010 04   A  3   0  8
+  [ 2] .gnu.hash         GNU_HASH        00000000000001d8 0001d8 00001c 00   A  3   0  8
+  [ 3] .dynsym           DYNSYM          00000000000001f8 0001f8 000018 18   A  4   1  8
+  [ 4] .dynstr           STRTAB          0000000000000210 000210 000001 00   A  0   0  1
+  [ 5] .rela.dyn         RELA            0000000000000218 000218 000060 18   A  3   0  8
+  [ 6] .init             PROGBITS        0000000000001000 001000 000003 00  AX  0   0  1
+  [ 7] .text             PROGBITS        0000000000001010 001010 0000ad 00  AX  0   0 16
+  [ 8] .fini             PROGBITS        00000000000010bd 0010bd 000003 00  AX  0   0  1
+  [ 9] .eh_frame         PROGBITS        0000000000002000 002000 00002c 00   A  0   0  8
+  [10] .data.rel.ro      PROGBITS        0000000000003eb0 002eb0 000020 00  WA  0   0 16
+  [11] .dynamic          DYNAMIC         0000000000003ed0 002ed0 000130 10  WA  4   0  8
+  [12] .data             PROGBITS        0000000000004000 003000 000010 00  WA  0   0  4
+  [13] .comment          PROGBITS        0000000000000000 003010 000027 01  MS  0   0  1
+  [14] .symtab           SYMTAB          0000000000000000 003038 0002a0 18     15  13  8
+  [15] .strtab           STRTAB          0000000000000000 0032d8 00010b 00      0   0  1
+  [16] .shstrtab         STRTAB          0000000000000000 0033e3 000080 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x000278 0x000278 R   0x1000
+  LOAD           0x001000 0x0000000000001000 0x0000000000001000 0x0000c0 0x0000c0 R E 0x1000
+  LOAD           0x002000 0x0000000000002000 0x0000000000002000 0x00002c 0x00002c R   0x1000
+  LOAD           0x002eb0 0x0000000000003eb0 0x0000000000003eb0 0x000160 0x000160 RW  0x1000
+  DYNAMIC        0x002ed0 0x0000000000003ed0 0x0000000000003ed0 0x000130 0x000130 RW  0x8
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x002eb0 0x0000000000003eb0 0x0000000000003eb0 0x000150 0x000150 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .hash .gnu.hash .dynsym .dynstr .rela.dyn 
+   01     .init .text .fini 
+   02     .eh_frame 
+   03     .data.rel.ro .dynamic .data 
+   04     .dynamic 
+   05     
+   06     .data.rel.ro .dynamic 
+
+Symbol table '.dynsym' contains 1 entry:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+
+Symbol table '.symtab' contains 28 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS mini_crt1.o
+     2: 0000000000001098    22 FUNC    LOCAL  DEFAULT    7 run_forward
+     3: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS relro_local.c
+     4: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS relro_global.c
+     5: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS 
+     6: 0000000000003ed0     0 OBJECT  LOCAL  DEFAULT   11 _DYNAMIC
+     7: 0000000000003eb0     0 NOTYPE  LOCAL  DEFAULT   10 __fini_array_end
+     8: 0000000000003eb0     0 NOTYPE  LOCAL  DEFAULT   10 __fini_array_start
+     9: 0000000000003eb0     0 NOTYPE  LOCAL  DEFAULT   10 __init_array_end
+    10: 0000000000003eb0     0 NOTYPE  LOCAL  DEFAULT   10 __preinit_array_end
+    11: 0000000000003eb0     0 NOTYPE  LOCAL  DEFAULT   10 __init_array_start
+    12: 0000000000003eb0     0 NOTYPE  LOCAL  DEFAULT   10 __preinit_array_start
+    13: 0000000000004008     4 OBJECT  GLOBAL DEFAULT   12 two
+    14: 0000000000003eb0    16 OBJECT  GLOBAL DEFAULT   10 locals
+    15: 0000000000004000     4 OBJECT  GLOBAL DEFAULT   12 which
+    16: 0000000000001000     0 FUNC    GLOBAL DEFAULT    6 _init
+    17: 00000000000010ae     8 FUNC    GLOBAL DEFAULT    7 sys_write
+    18: 0000000000001039    95 FUNC    GLOBAL DEFAULT    7 _start
+    19: 0000000000004010     0 NOTYPE  GLOBAL DEFAULT   12 __bss_start
+    20: 0000000000001010    41 FUNC    GLOBAL DEFAULT    7 main
+    21: 00000000000010bd     0 FUNC    GLOBAL DEFAULT    8 _fini
+    22: 0000000000003ec0    16 OBJECT  GLOBAL DEFAULT   10 globals
+    23: 000000000000400c     4 OBJECT  GLOBAL DEFAULT   12 one
+    24: 0000000000004010     0 NOTYPE  GLOBAL DEFAULT   12 _edata
+    25: 0000000000004010     0 NOTYPE  GLOBAL DEFAULT   12 _end
+    26: 00000000000010b6     7 FUNC    GLOBAL DEFAULT    7 sys_exit
+    27: 0000000000004004     4 OBJECT  GLOBAL DEFAULT   12 three

@@ -1,0 +1,52 @@
+
+
+Disassembly of section .text:
+
+0000000000401000 <main>:
+  401000:	48 83 ec 08          	sub    $0x8,%rsp
+  401004:	bf 05 00 00 00       	mov    $0x5,%edi
+  401009:	67 e8 31 00 00 00    	addr32 call 401040 <bump>
+  40100f:	48 c7 c0 10 30 40 00 	mov    $0x403010,%rax
+  401016:	8b 00                	mov    (%rax),%eax
+  401018:	48 83 c4 08          	add    $0x8,%rsp
+  40101c:	c3                   	ret
+
+000000000040101d <_start>:
+  40101d:	31 ed                	xor    %ebp,%ebp
+  40101f:	e8 dc ff ff ff       	call   401000 <main>
+  401024:	89 c7                	mov    %eax,%edi
+  401026:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  40102b:	0f 05                	syscall
+
+000000000040102d <sys_write>:
+  40102d:	b8 01 00 00 00       	mov    $0x1,%eax
+  401032:	0f 05                	syscall
+  401034:	c3                   	ret
+
+0000000000401035 <sys_exit>:
+  401035:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  40103a:	0f 05                	syscall
+  40103c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000401040 <bump>:
+  401040:	8b 05 ca 1f 00 00    	mov    0x1fca(%rip),%eax        # 403010 <counter>
+  401046:	01 f8                	add    %edi,%eax
+  401048:	89 05 c2 1f 00 00    	mov    %eax,0x1fc2(%rip)        # 403010 <counter>
+  40104e:	c3                   	ret
+  40104f:	90                   	nop
+
+0000000000401050 <sum>:
+  401050:	85 f6                	test   %esi,%esi
+  401052:	7e 1c                	jle    401070 <sum+0x20>
+  401054:	48 63 f6             	movslq %esi,%rsi
+  401057:	31 c0                	xor    %eax,%eax
+  401059:	48 8d 14 b7          	lea    (%rdi,%rsi,4),%rdx
+  40105d:	0f 1f 00             	nopl   (%rax)
+  401060:	03 07                	add    (%rdi),%eax
+  401062:	48 83 c7 04          	add    $0x4,%rdi
+  401066:	48 39 d7             	cmp    %rdx,%rdi
+  401069:	75 f5                	jne    401060 <sum+0x10>
+  40106b:	c3                   	ret
+  40106c:	0f 1f 40 00          	nopl   0x0(%rax)
+  401070:	31 c0                	xor    %eax,%eax
+  401072:	c3                   	ret

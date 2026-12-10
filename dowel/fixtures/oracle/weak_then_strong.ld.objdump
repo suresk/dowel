@@ -1,0 +1,33 @@
+
+
+Disassembly of section .text:
+
+0000000000401000 <main>:
+  401000:	e9 3b 00 00 00       	jmp    401040 <value>
+
+0000000000401005 <_start>:
+  401005:	31 ed                	xor    %ebp,%ebp
+  401007:	e8 f4 ff ff ff       	call   401000 <main>
+  40100c:	89 c7                	mov    %eax,%edi
+  40100e:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401013:	0f 05                	syscall
+
+0000000000401015 <sys_write>:
+  401015:	b8 01 00 00 00       	mov    $0x1,%eax
+  40101a:	0f 05                	syscall
+  40101c:	c3                   	ret
+
+000000000040101d <sys_exit>:
+  40101d:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401022:	0f 05                	syscall
+  401024:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40102b:	00 00 00 
+  40102e:	66 90                	xchg   %ax,%ax
+  401030:	b8 01 00 00 00       	mov    $0x1,%eax
+  401035:	c3                   	ret
+  401036:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40103d:	00 00 00 
+
+0000000000401040 <value>:
+  401040:	b8 02 00 00 00       	mov    $0x2,%eax
+  401045:	c3                   	ret

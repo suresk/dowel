@@ -1,0 +1,2 @@
+ld: warning: nonote.o: missing .note.GNU-stack section implies executable stack
+ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
