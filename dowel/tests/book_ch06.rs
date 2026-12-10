@@ -100,7 +100,7 @@ fn every_address_is_base_plus_offset() {
         for s in layout.sections.iter().filter(|s| s.kind != SHT_NOBITS) {
             // @hide
             if s.flags & SHF_WRITE != 0 {
-                continue; // RELRO sections move the data segment (Chapter 15)
+                continue; // the data segment can move (Chapters 12 and 15)
             }
             // @show
             assert_eq!(s.addr, BASE + s.offset, "{name} {}", s.name);

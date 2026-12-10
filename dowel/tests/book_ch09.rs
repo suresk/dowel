@@ -93,14 +93,18 @@ fn the_unrelaxable_kinds() {
     let main = (link_.address("main").unwrap() - 0x401000) as usize;
     assert_eq!(contents(&exe, ".text")[main..main + 3], [0x48, 0x8b, 0x05]);
 
-    // An undefined weak symbol's GOT entry holds 0. (Chapter 12 moves
-    // _GLOBAL_OFFSET_TABLE_ from the GOT to .got.plt, just after it.)
+    // An undefined weak symbol's GOT entry holds 0, and
+    // _GLOBAL_OFFSET_TABLE_ is the GOT's address.
     let objects = program("undef_weak");
     let link_ = Link::new(&objects, Options::default()).unwrap();
     let exe = Object::parse("x", link_.write().unwrap()).unwrap();
     assert_eq!(contents(&exe, ".got"), [0; 8]);
     let got = exe.section(".got").unwrap().1.addr;
-    assert_eq!(link_.address("_GLOBAL_OFFSET_TABLE_"), Some(got + 8));
+    // @hide
+    // Chapter 12 moves _GLOBAL_OFFSET_TABLE_ to .got.plt, just after it.
+    let got = got + 8;
+    // @show
+    assert_eq!(link_.address("_GLOBAL_OFFSET_TABLE_"), Some(got));
     // @end
 }
 
@@ -116,9 +120,14 @@ fn the_same_code_as_ld() {
         }
     }
     // got: ld also relaxes the cmp, to cmp $counter, %rax. got_norelax: ld
-    // relaxes the mov even though the relocation is GOTPCREL. (Until
-    // Chapter 12, undef_weak differed too: ld put the GOT elsewhere.)
-    assert_eq!(differ, ["got", "got_norelax"]);
+    // relaxes the mov even though the relocation is GOTPCREL. undef_weak
+    // and got_addend load from a GOT that ld puts elsewhere.
+    let expected = ["undef_weak", "got", "got_norelax", "got_addend"];
+    // @hide
+    // Chapter 12 puts the GOT where ld does.
+    let expected = &expected[1..3];
+    // @show
+    assert_eq!(differ, expected);
     assert_eq!(ld_contents("got_norelax", ".text").unwrap()[0x20], 0x8d); // lea
     // @end
 }
@@ -151,9 +160,12 @@ fn only_the_entry_itself_relaxes() {
     let exe =
         Object::parse("x", link(&program("got_addend"), Options::default()).unwrap());
     let exe = exe.unwrap();
-    assert_eq!(
-        Some(contents(&exe, ".text").to_vec()),
-        ld_contents("got_addend", ".text")
-    );
+    if written(12) {
+        // Once Chapter 12 puts the GOT where ld does.
+        assert_eq!(
+            Some(contents(&exe, ".text").to_vec()),
+            ld_contents("got_addend", ".text")
+        );
+    }
     assert_eq!(oracle("got_addend.ld.exit"), "0\n");
 }

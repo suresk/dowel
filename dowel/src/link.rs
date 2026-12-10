@@ -284,10 +284,10 @@ impl<'a> Link<'a> {
                     let data = merged.map_or(data, |m| &m.contents[..]);
                     let edited = self.eh_frame_contents(out, file, index);
                     let data = edited.as_deref().unwrap_or(data); // Chapter 18
+                    // @show
                     if data.is_empty() {
                         continue; // an empty section may be placed past the end
                     }
-                    // @show
                     let start = (out.offset + at) as usize;
                     image[start..start + data.len()].copy_from_slice(data);
                 }

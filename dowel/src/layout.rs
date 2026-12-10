@@ -460,11 +460,13 @@ impl Layout {
             return self.sections.len() - 1;
         };
         let o = &mut self.sections[i];
+        let mixed = o.kind != kind;
         // @hide
-        // Clang's .eh_frame and GCC's together: the first one's type wins.
-        let unwind = [o.kind, kind].contains(&SHT_X86_64_UNWIND); // Chapter 18
+        // Clang's .eh_frame and GCC's together: the first one's type wins
+        // (Chapter 18).
+        let mixed = mixed && ![o.kind, kind].contains(&SHT_X86_64_UNWIND);
         // @show
-        if o.kind != kind && !unwind {
+        if mixed {
             o.kind = SHT_PROGBITS;
         }
         let merge = SHF_MERGE | SHF_STRINGS;
@@ -731,7 +733,12 @@ impl Layout {
             moved = align_up(relro_end, PAGE) - self.got_plt_reserved();
             for s in self.sections.iter().rev().filter(|s| Self::is_relro(&s.name)) {
                 if s.size > 0 {
-                    moved = (moved - memory_size(s)) & !(s.align.max(1) - 1);
+                    let size = s.size;
+                    // @hide
+                    // `.tbss` takes no memory (Chapter 16).
+                    let size = size.min(memory_size(s));
+                    // @show
+                    moved = (moved - size) & !(s.align.max(1) - 1);
                 }
             }
         } else if !relro {
@@ -769,7 +776,13 @@ impl Layout {
     fn relro_end(&self) -> Option<u64> {
         let relro =
             self.sections.iter().filter(|s| Self::is_relro(&s.name) && s.size > 0);
-        let end = relro.map(|s| s.addr + memory_size(s)).max();
+        let end = relro.map(|s| s.addr + s.size).max();
+        // @hide
+        // `.tbss` takes no memory, and what follows it overlaps it (Chapter 16).
+        let relro =
+            self.sections.iter().filter(|s| Self::is_relro(&s.name) && s.size > 0);
+        let end = end.and(relro.map(|s| s.addr + memory_size(s)).max());
+        // @show
         end.map(|end| end + self.got_plt_reserved())
     }
 

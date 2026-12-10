@@ -162,11 +162,34 @@ pub fn ld_refusals() -> usize {
 }
 
 // @listing programs
-/// The names of every program in `fixtures/programs.txt`.
+/// The names of the programs in `fixtures/programs.txt` that the chapters
+/// written so far can link.
 pub fn programs() -> Vec<String> {
-    let list = std::fs::read_to_string(fixture("programs.txt")).unwrap();
-    let lines = list.lines().filter(|l| !l.is_empty() && !l.starts_with('#'));
-    lines.map(|l| l.split(':').next().unwrap().to_string()).collect()
+    listed("programs.txt")
+}
+
+/// The names of the programs in `fixtures/<file>`, less those of chapters
+/// not written yet. A line `# Chapter N` starts chapter N's programs.
+pub fn listed(file: &str) -> Vec<String> {
+    let list = std::fs::read_to_string(fixture(file)).unwrap();
+    let mut chapter = 1;
+    let mut names = Vec::new();
+    for line in list.lines() {
+        let heading = line.strip_prefix("# Chapter ").map(str::parse);
+        if let Some(Ok(n)) = heading {
+            chapter = n;
+        } else if !line.is_empty() && !line.starts_with('#') && written(chapter) {
+            names.push(line.split(':').next().unwrap().to_string());
+        }
+    }
+    names
+}
+
+/// Whether chapter `n` is written: whether its test file,
+/// `tests/book_chNN.rs`, exists.
+pub fn written(n: u32) -> bool {
+    let tests = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests");
+    tests.join(format!("book_ch{n:02}.rs")).exists()
 }
 
 /// The address GNU ld gave global symbol `name` in program `program`, from

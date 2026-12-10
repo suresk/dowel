@@ -1128,7 +1128,7 @@ impl Link<'_> {
     // @listing write-version-needs
     /// `.gnu.version_r`: for each library, the versions of it the
     /// executable needs, each with the index `.gnu.version` gives it.
-    fn version_needs(&self) -> Vec<u8> {
+    fn version_r_contents(&self) -> Vec<u8> {
         let mut out = Vec::new();
         let needs = &self.imports.verneed;
         for (n, (library, versions)) in needs.iter().enumerate() {
@@ -1230,7 +1230,7 @@ impl Link<'_> {
         let versym: Vec<u8> =
             self.imports.versym.iter().flat_map(|v| v.to_le_bytes()).collect();
         put(".gnu.version", &versym); // Chapter 25
-        put(".gnu.version_r", &self.version_needs());
+        put(".gnu.version_r", &self.version_r_contents());
         // @show
         put(".gnu.hash", &gnu_hash_table(&names, self.imports.hashed));
         // .rela.dyn: the relative relocations by address, then the others

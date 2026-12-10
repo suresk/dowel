@@ -1,63 +1,80 @@
 # Programs the tests link, each with GNU ld as well (see inside.sh).
 # name: the objects, in link-line order, from obj/, and any options for ld
-answer: start.o answer.o
-hello: start.o hello.o
+# Each "# Chapter N" line starts the programs of chapter N: those it is
+# the first to link correctly (see programs() in tests/common/mod.rs).
+# Chapter 5
 main_lib: start.o main.o lib.o
-main_lib_nopic: start.o main.nopic.o lib.nopic.o
-data: start.o data.o
-data_nopic: start.o data.nopic.o
 weak_only: start.o weak_default.o
 weak_then_strong: start.o weak_default.o strong.o
 strong_then_weak: start.o strong.o weak_default.o
 undef_weak: start.o undef_weak.o
 common: start.o common1.common.o common2.common.o
 common_sizes: start.o common1.common.o common3.common.o common2.common.o
+duplicate: start.o dup1.o dup2.o
+undefined: start.o main.o
+weak_then_common: start.o weak_x.o common_x.common.o
+common_then_weak: start.o common_x.common.o weak_x.o
+# Chapter 6
+data: start.o data.o
+# Chapter 7
+data_nopic: start.o data.nopic.o
+far: start.o far.o far_def.o
+absolute: start.o absolute.nopic.o lib.nopic.o
+# Chapter 8
+answer: start.o answer.o
+hello: start.o hello.o
+main_lib_nopic: start.o main.nopic.o lib.nopic.o
 extern_clang: start.o extern_data.clang.o lib.o
 extern_noplt: start.o extern_data.noplt.o lib.o
 answer_clang: start.o answer.clang.o
 hello_clang: start.o hello.clang.o
 got: start.o got.o
 got_norelax: start.o got_norelax.o
-duplicate: start.o dup1.o dup2.o
-far: start.o far.o far_def.o
-undefined: start.o main.o
-weak_then_common: start.o weak_x.o common_x.common.o
-common_then_weak: start.o common_x.common.o weak_x.o
-absolute: start.o absolute.nopic.o lib.nopic.o
+# Chapter 9
+got_addend: start.o got_addend.o
+# Chapter 10
+many: start.o many.o
+# Chapter 11
 merge: start.o merge1.o merge2.o
 merge_clang: start.o merge1.clang.nopic.o merge2.clang.nopic.o
+# Chapter 12
 cet: start_cet.o cet_main.cet.o cet_lib.cet.o
 cet_mixed: start_cet.o cet_main.cet.o cet_lib.o
 execstack: start.o nonote.o
 comdat: start.o comdat1.o comdat2.o
 build_id: --build-id start.o hello.o
+data_unaligned: start.o two8.o
+cet_build_id: --build-id start_cet.o cet_main.cet.o cet_lib.cet.o
+# Chapter 13
 archive: start.o use_math.o libmath.a
 archive_first: start.o libmath.a use_math.o
 archive_common: start.o use_count.common.o libmath.a
 archive_weak: start.o use_weak.o libmath.a
+archive_weak_strong: start.o weak_main.o libweak.a
+# Chapter 14
 pingpong: start.o use_ping.o libping.a libpong.a
 pingpong_group: start.o use_ping.o --start-group libping.a libpong.a --end-group
 pingpong_twice: start.o use_ping.o libping.a libpong.a libping.a
 library: start.o use_math.o -L. -lmath
+# Chapter 15
 startup: mini_crt1.o mini_crti.o init_part.o ctors.o ctors2.o mini_crtn.o
 start_stop: mini_crt1.o mini_crti.o items1.o items2.o mini_crtn.o
 linker_symbols: mini_crt1.o mini_crti.o linker_symbols.o mini_crtn.o
-got_addend: start.o got_addend.o
+oldctors: mini_crt1.o mini_crti.o oldctors.o mini_crtn.o
+rela_iplt: mini_crt1.o mini_crti.o rela_iplt.o mini_crtn.o
+# Chapter 16
 tls: start_tls.o tls_main.o tls_lib.o
 tls_pic: start_tls.o tls_main.pic.o tls_lib.pic.o
 tls_noplt: start_tls.o tls_main.noplt.o tls_lib.noplt.o
 tls_clang: start_tls.o tls_main.clang.o tls_lib.o
 tls_clang_pic: start_tls.o tls_main.clang.pic.o tls_lib.pic.o
 tls_align: start_tls.o tls_align.o
+tbss_only: start_tls.o tbss_only.o
+# Chapter 18
 gc_none: mini_crt1.o mini_crti.o gc_main.o gc_lib.o mini_crtn.o
 eh_merge: start.o answer.o lib.o
-archive_weak_strong: start.o weak_main.o libweak.a
-oldctors: mini_crt1.o mini_crti.o oldctors.o mini_crtn.o
-data_unaligned: start.o two8.o
-cet_build_id: --build-id start_cet.o cet_main.cet.o cet_lib.cet.o
-many: start.o many.o
-rela_iplt: mini_crt1.o mini_crti.o rela_iplt.o mini_crtn.o
+# Chapter 19
 duplicate_function: start.o dupf1.o dupf2.o
 undefined_data: start.o undef_data.o
+# Chapter 20
 relro_order: mini_crt1.o mini_crti.o relro_global.o relro_local.o mini_crtn.o
-tbss_only: start_tls.o tbss_only.o

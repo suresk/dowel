@@ -13,9 +13,7 @@ fn hex(bytes: &[u8]) -> String {
 
 /// The names of the programs in `programs_pie.txt`.
 fn pie_programs() -> Vec<String> {
-    let list = std::fs::read_to_string(fixture("programs_pie.txt")).unwrap();
-    let names = list.lines().filter(|l| !l.starts_with('#') && !l.is_empty());
-    names.map(|l| l.split(':').next().unwrap().to_string()).collect()
+    listed("programs_pie.txt")
 }
 
 // @listing every-pie
@@ -142,6 +140,9 @@ fn musl_hello_as_a_static_pie() {
 
 #[test]
 fn musl_tls_as_a_static_pie() {
+    if !written(16) {
+        return; // thread-local storage is Chapter 16's, which may be skipped
+    }
     let stdout = oracle("tls_musl_pie.ld.stdout");
     musl_pie_as_ld_links_it("tls_musl", &stdout);
 }

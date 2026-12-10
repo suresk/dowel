@@ -140,9 +140,14 @@ impl Got {
         let mut got = Got::default();
         for (file, object) in objects.iter().enumerate() {
             for (index, s) in object.sections.iter().enumerate() {
-                if !is_kept(s) || symbols.is_discarded(file, index) {
+                if !is_kept(s) {
                     continue;
                 }
+                // @hide
+                if symbols.is_discarded(file, index) {
+                    continue; // a duplicate COMDAT group's (Chapter 12)
+                }
+                // @show
                 for r in &s.relocs {
                     if !matches!(
                         r.kind,

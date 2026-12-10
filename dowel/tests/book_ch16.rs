@@ -3,8 +3,8 @@ mod common;
 use common::*;
 use dowel::x86_64::*;
 use dowel::{
-    Archive, Input, Link, Object, Options, TlsRelaxation, TlsSegment, link, load,
-    program_headers, tls_relaxation,
+    Link, Object, Options, TlsRelaxation, TlsSegment, link, program_headers,
+    tls_relaxation,
 };
 
 // @listing helpers
@@ -261,47 +261,5 @@ fn an_unknown_sequence_is_an_error() {
         "tls_main.pic.o:(.text.startup+0x38): relocation R_X86_64_TLSGD against \
          `table' is in an instruction sequence dowel can't relax"
     );
-    // @end
-}
-
-#[test]
-fn musl_sets_up_dowels_tls() {
-    // @listing tls-musl
-    // @unprinted Chapter 16 states this test's result in prose
-    // musl's startup code copies the template dowel describes with PT_TLS.
-    let dir = fixture("musl");
-    if !dir.join("libc.a").exists() {
-        eprintln!("skipped: no musl in fixtures/musl; run `cargo xtask musl`");
-        return;
-    }
-    let musl = |name: &str| Input::Object(Object::read(&dir.join(name)).unwrap());
-    let libc = std::fs::read(dir.join("libc.a")).unwrap();
-    let inputs = vec![
-        musl("crt1.o"),
-        musl("crti.o"),
-        Input::Object(object("tls_musl")),
-        Input::Archive(Archive::parse("libc.a", &libc).unwrap()),
-        musl("crtn.o"),
-    ];
-    let exe = link(&load(inputs).unwrap(), Options::default()).unwrap();
-    for name in [".text", ".rodata", ".data"] {
-        assert_eq!(
-            Some(section(&exe, name)),
-            ld_contents("tls_musl", name),
-            "{name}"
-        );
-    }
-    // Every symbol is ld's, the TLS ones as offsets in the template.
-    let ours = Object::parse("tls_musl", exe.clone()).unwrap().symbol_table();
-    let table = |text: &str| -> Vec<String> {
-        let table = squeeze(text.split("Symbol table '.symtab'").nth(1).unwrap());
-        table.lines().skip(2).map(String::from).collect()
-    };
-    assert_eq!(table(&ours), table(&oracle("tls_musl.ld.readelf")));
-    assert_eq!(oracle("tls_musl.ld.stdout"), "per thread: 9 calls, total 42\n");
-    if let Some(run) = run("tls_musl", &exe) {
-        assert_eq!(run.status, 9);
-        assert_eq!(run.stdout, b"per thread: 9 calls, total 42\n");
-    }
     // @end
 }

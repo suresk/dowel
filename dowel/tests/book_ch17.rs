@@ -117,3 +117,34 @@ fn hello_musl_as_ld_links_it() {
     }
     // @end
 }
+
+#[test]
+fn musl_sets_up_dowels_tls() {
+    // @listing tls-musl
+    // @unprinted Chapter 16 states this test's result in prose
+    // musl's startup code copies the template dowel describes with PT_TLS.
+    // It needs Chapter 16, which a reader may skip.
+    if !written(16) {
+        return;
+    }
+    let Some(inputs) = musl_inputs("tls_musl") else { return };
+    let exe = link(&load(inputs).unwrap(), Options::default()).unwrap();
+    let ours = Object::parse("tls_musl", exe.clone()).unwrap();
+    for name in [".text", ".rodata", ".data"] {
+        let (i, _) = ours.section(name).unwrap();
+        assert_eq!(
+            Some(ours.data(i).to_vec()),
+            ld_contents("tls_musl", name),
+            "{name}"
+        );
+    }
+    // Every symbol is ld's, the TLS ones as offsets in the template.
+    let theirs = oracle("tls_musl.ld.readelf");
+    assert_eq!(symbols(&ours.symbol_table()), symbols(&theirs));
+    assert_eq!(oracle("tls_musl.ld.stdout"), "per thread: 9 calls, total 42\n");
+    if let Some(run) = run("tls_musl", &exe) {
+        assert_eq!(run.status, 9);
+        assert_eq!(run.stdout, b"per thread: 9 calls, total 42\n");
+    }
+    // @end
+}

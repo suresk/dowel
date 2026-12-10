@@ -53,10 +53,11 @@ fn link_variant(program: &str, variant: &str) -> Option<Vec<u8>> {
 }
 
 /// Checks dowel's link of musl program `name` against `libc.so` with
-/// ld's: every section header, program header and symbol the same, the
-/// same bytes in every section the dynamic linker reads, and the same
-/// output when run. The one difference: ld copies the inputs' debugging
-/// information (musl's `crt1.o` has some), which dowel leaves out.
+/// ld's as far as Chapter 23 can: every section dowel writes is one of
+/// ld's, and the tables of names, `.hash`, `.gnu.hash` and `.dynstr`, are
+/// ld's byte for byte. Everything with an address in it waits for the PLT
+/// that `crt1.o`'s call to `__libc_start_main` goes through, which
+/// Chapter 24 makes; `book_ch24.rs` compares the rest.
 fn as_ld_links_it(name: &str) {
     let (program, variant) = match name.rsplit_once('_') {
         Some((p, "pie")) => (p, "_pie"),
@@ -67,10 +68,7 @@ fn as_ld_links_it(name: &str) {
         _ => link_variant(program, variant),
     };
     let Some(exe) = exe else { return };
-    let dir = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("dyn");
-    std::fs::create_dir_all(&dir).unwrap();
-    std::fs::write(dir.join(name), &exe).unwrap();
-    let ours = Object::parse("dowel", exe.clone()).unwrap();
+    let ours = Object::parse("dowel", exe).unwrap();
     let ld = squeeze(&oracle(&format!("{name}.ld.readelf")));
     let table = squeeze(&ours.section_table());
     for line in table.lines().filter(|l| l.contains("] .")) {
@@ -78,53 +76,12 @@ fn as_ld_links_it(name: &str) {
         let line = line.split_whitespace().next().unwrap();
         assert!(ld.contains(&format!("] {line} ")), "{name}: {line}");
     }
-    let ld_sections =
-        ld.lines().filter(|l| l.contains("] .") && l.contains(" PROGBITS"));
-    for line in ld_sections.filter(|l| !l.contains(" A") && !l.contains(" W")) {
-        let s = line.split_once("] ").unwrap().1.split_whitespace().next().unwrap();
-        assert!(s.starts_with(".debug_") || s == ".comment", "{name}: {s}");
-    }
-    let program_headers = squeeze(&dowel::program_headers(&ours.segments));
-    for line in program_headers.lines().skip(1) {
-        assert!(ld.contains(line), "{name}: not ld's: {line}");
-    }
-    for section in [
-        ".hash",
-        ".gnu.hash",
-        ".dynsym",
-        ".dynstr",
-        ".rela.dyn",
-        ".rela.plt",
-        ".plt",
-        ".plt.got",
-        ".got",
-        ".got.plt",
-        ".dynamic",
-        ".eh_frame",
-    ] {
-        let path = fixture(&format!("oracle/{name}.ld{section}.hex"));
-        let Some((i, _)) = ours.section(section) else {
-            assert!(!path.exists(), "{name}: no {section}");
-            continue;
-        };
+    for section in [".hash", ".gnu.hash", ".dynstr"] {
+        let (i, _) = ours.section(section).unwrap();
         let ld = oracle(&format!("{name}.ld{section}.hex"));
         let ld: String = ld.split_whitespace().collect();
         assert_eq!(hex(ours.data(i)), ld, "{name}: {section}");
     }
-    if let Some(run) = run_dynamic(name, &exe) {
-        assert_eq!(run.stdout, oracle(&format!("{name}.ld.stdout")).as_bytes());
-        let exit = oracle(&format!("{name}.ld.exit"));
-        assert_eq!(run.status.to_string(), exit.trim());
-    }
-}
-
-/// As `run`, in the image with musl's dynamic linker and `libc.so`.
-fn run_dynamic(name: &str, exe: &[u8]) -> Option<Run> {
-    let dir = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("exe");
-    std::fs::create_dir_all(&dir).unwrap();
-    write_executable(&dir.join(name), exe).unwrap();
-    let runner = Runner::find()?;
-    Some(runner.run_in(&dir.join(name), TOOLS_IMAGE).unwrap())
 }
 
 #[test]

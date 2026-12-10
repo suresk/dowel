@@ -60,14 +60,12 @@ impl Runner {
     // @listing run
     /// Runs the executable at `exe` with no arguments.
     pub fn run(&self, exe: &Path) -> io::Result<Run> {
-        // @hide
         self.run_in(exe, DOCKER_IMAGE)
     }
 
-    /// Runs `exe` as `run` does, in Docker image `image`: one with the
-    /// shared libraries a dynamically linked `exe` needs (Chapter 23).
+    /// Runs `exe` as `run` does, in Docker image `image`. Chapter 24 runs
+    /// dynamically linked programs in one with their shared libraries.
     pub fn run_in(&self, exe: &Path, image: &str) -> io::Result<Run> {
-        // @show
         let output = match self {
             Runner::Native => Command::new(exe).output()?,
             Runner::Docker => {

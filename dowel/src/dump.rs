@@ -140,11 +140,9 @@ impl Object {
 
     /// The symbol table, as `readelf -s -W` prints it.
     pub fn symbol_table(&self) -> String {
-        // @hide
         if self.symbols.is_empty() {
             return String::new(); // no .symtab (crtn.o): readelf prints nothing
         }
-        // @show
         let n = self.symbols.len();
         let mut out = format!("Symbol table '.symtab' contains {n} entries:\n");
         out += "   Num:    Value          Size Type    Bind   Vis      Ndx Name\n";

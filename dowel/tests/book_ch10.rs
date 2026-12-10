@@ -8,7 +8,12 @@ use dowel::{Object, Options, StringTable, bfd_hash, hash_order, link};
 /// The symbol table of dowel's executable for `name`, as `readelf -s -W`
 /// prints it, squeezed, without the header lines.
 fn our_symbols(name: &str) -> Vec<String> {
-    let exe = Object::parse(name, link(&program(name), options(name)).unwrap());
+    let options = Options::default();
+    // @hide
+    // Chapter 12's options from programs.txt, such as --build-id.
+    let options = Options { entry: options.entry, ..common::options(name) };
+    // @show
+    let exe = Object::parse(name, link(&program(name), options).unwrap());
     let table = squeeze(&exe.unwrap().symbol_table());
     let lines = table.lines().skip(2);
     // @hide
@@ -135,6 +140,13 @@ fn lds_order_is_its_hash_tables() {
 #[test]
 fn every_symbol_at_lds_address() {
     // @listing every-program
+    // got and got_norelax: ld relaxes the GOT away (Chapter 9). undef_weak
+    // and got_addend: ld's _GLOBAL_OFFSET_TABLE_ is in .got.plt.
+    let differ = ["undef_weak", "got", "got_norelax", "got_addend"];
+    // @hide
+    // Chapter 12 makes .got.plt.
+    let differ = &differ[1..3];
+    // @show
     let mut same = 0;
     for name in programs() {
         if link(&program(&name), Options::default()).is_err() {
@@ -143,14 +155,11 @@ fn every_symbol_at_lds_address() {
         if our_symbols(&name) == ld_symbols(&name) {
             same += 1;
         } else {
-            // got and got_norelax: ld relaxes the GOT away (Chapter 9).
-            assert!(["got", "got_norelax"].contains(&name.as_str()), "{name}");
+            assert!(differ.contains(&name.as_str()), "{name}");
         }
     }
-    // Every program but those two and the ones ld refuses to link. (Until
-    // Chapter 12, undef_weak differed too: ld's _GLOBAL_OFFSET_TABLE_ is in
-    // .got.plt.)
-    assert_eq!(same, programs().len() - 2 - ld_refusals());
+    // Every program but those and the ones ld refuses to link.
+    assert_eq!(same, programs().len() - differ.len() - ld_refusals());
     // @end
 }
 
