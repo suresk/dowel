@@ -65,7 +65,7 @@ fn ld_jumps_one_byte_past_the_got_entry() {
 // @end
 
 // @listing canonical-address
-// @unprinted the test for Challenge 24.4's bug, fixed; the prose may print it
+// @unprinted Section 24.6 describes what it checks
 #[test]
 fn a_function_whose_address_is_taken_is_its_plt_entry() {
     // dyn_address.c, compiled -fno-pie, takes puts's address with an
