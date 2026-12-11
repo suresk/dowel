@@ -143,3 +143,23 @@ fn no_damaged_archive_makes_dowel_panic() {
     }
     assert!(refused > 0);
 }
+
+#[test]
+fn a_weak_reference_made_strong_loads_its_member() {
+    // ld searches libweak.a again after a pass that loaded a
+    // member, so f's member comes in after g's makes f strong.
+    let objects = program("archive_weak_strong");
+    let names: Vec<&str> = objects.iter().map(|o| o.name.as_str()).collect();
+    assert_eq!(
+        names,
+        ["start.o", "weak_main.o", "libweak.a(weak_b.o)", "libweak.a(weak_a.o)"]
+    );
+    assert!(
+        oracle("archive_weak_strong.ld.trace").ends_with("(libweak.a)weak_a.o\n")
+    );
+    let exe = link(&program("archive_weak_strong"), options("archive_weak_strong"))
+        .unwrap();
+    if let Some(run) = run("archive_weak_strong", &exe) {
+        assert_eq!(run.status, 42);
+    }
+}

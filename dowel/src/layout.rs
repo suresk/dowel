@@ -108,7 +108,8 @@ fn rank(name: &str, kind: u32, flags: u64) -> (Class, bool, u32) {
     // .interp comes first of all (Chapter 23).
     let n = if class == Class::Headers && name != ".interp" { n + 1 } else { n };
     // .plt.got follows .plt (Chapter 24).
-    let n = if name == ".plt.got" { 1 } else { n };
+    let n =
+        if name == ".plt.got" { class_and_order(".plt", kind, flags).1 } else { n };
     // @show
     (class, kind == SHT_NOBITS, n)
 }
@@ -301,6 +302,9 @@ pub struct Layout {
     placed: Vec<Vec<Option<(usize, u64)>>>,
     /// `commons[global]`: the same, for COMMON symbols.
     commons: Vec<Option<(usize, u64)>>,
+    /// The address of the file's first byte: `BASE`, or 0 for a
+    /// position-independent executable (Chapter 21).
+    pub base: u64,
     // @hide
     /// The mergeable sections, merged (Chapter 11).
     pub merged: Merged,
@@ -309,9 +313,6 @@ pub struct Layout {
     pub data_base: u64,
     /// The `.eh_frame` sections, edited (Chapter 18).
     pub eh_frames: EhFrames,
-    /// The address of the file's first byte: `BASE`, or 0 for a
-    /// position-independent executable (Chapter 21).
-    pub base: u64,
     /// Where each piece the linker made went (Chapters 22 and 24).
     pub made: HashMap<Made, (usize, u64)>,
     // @show
@@ -381,11 +382,11 @@ impl Layout {
             file_size: 0,
             placed: objects.iter().map(|o| vec![None; o.sections.len()]).collect(),
             commons: vec![None; symbols.globals.len()],
+            base: BASE,
             // @hide
             merged,
             data_base: 0,
             eh_frames,
-            base: BASE,
             made: HashMap::new(),
             // @show
             eh_frame: inputs.iter().any(|&(_, file, index)| {
@@ -516,18 +517,17 @@ impl Layout {
         let in_file = |s: &OutputSection| s.size > 0 && s.kind != SHT_NOBITS;
         let relro_sections =
             self.sections.iter().any(|s| Self::is_relro(&s.name) && in_file(s));
-        phnum += self.note_runs().len() as u64 + relro_sections as u64;
-        phnum += self.output_section(".note.gnu.property").is_some_and(|s| s.size > 0)
-            as u64;
-        phnum += self.tls_segment().is_some() as u64; // PT_TLS (Chapter 16)
-        phnum += self.output_section(".dynamic").is_some() as u64; // Part V
-        phnum += 2 * self.output_section(".interp").is_some() as u64; // PHDR, INTERP
+        let property =
+            self.output_section(".note.gnu.property").is_some_and(|s| s.size > 0);
+        phnum += self.note_runs().len() as u64 + u64::from(relro_sections);
+        phnum += u64::from(property);
+        phnum += u64::from(self.tls_segment().is_some()); // PT_TLS (Chapter 16)
+        phnum += u64::from(self.output_section(".dynamic").is_some()); // Part V
+        // PT_PHDR and PT_INTERP (Chapter 23).
+        phnum += 2 * u64::from(self.output_section(".interp").is_some());
         // @show
         let mut offset = EHDR_SIZE + phnum * PHDR_SIZE;
-        let base = BASE;
-        // @hide
-        let base = base - BASE + self.base; // 0 for a PIE (Chapter 21)
-        // @show
+        let base = self.base;
         offset = self.place(Class::Headers, 0, offset, base);
         for class in [Class::Code, Class::ReadOnly] {
             if classes.contains(&class) {
@@ -706,10 +706,7 @@ impl Layout {
     fn place_data(&mut self, offset: u64, read_only: bool) -> u64 {
         let writable = |s: &OutputSection| s.class() == Class::Writable && s.size > 0;
         if !self.sections.iter().any(writable) {
-            let base = BASE;
-            // @hide
-            let base = base - BASE + self.base; // 0 for a PIE (Chapter 21)
-            // @show
+            let base = self.base;
             self.place(Class::Writable, offset, offset, base); // empty sections
             // @hide
             let last = self.segments.last().expect("the headers' segment");

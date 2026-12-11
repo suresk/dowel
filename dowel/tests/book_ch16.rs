@@ -263,3 +263,15 @@ fn an_unknown_sequence_is_an_error() {
     );
     // @end
 }
+
+#[test]
+fn a_lone_tbss_has_no_relro() {
+    // .tbss alone isn't in the file, so ld writes no
+    // PT_GNU_RELRO, and the program (x = 6, exit x + 1) is ld's.
+    let exe = link(&program("tbss_only"), options("tbss_only")).unwrap();
+    let ours = Object::parse("x", exe.clone()).unwrap();
+    assert!(!ours.segments.iter().any(|p| p.kind == 0x6474_e552));
+    if let Some(run) = run("tbss_only", &exe) {
+        assert_eq!(run.status, 7);
+    }
+}

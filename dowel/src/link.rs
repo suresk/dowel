@@ -15,7 +15,7 @@ use crate::notes::{
     NT_GNU_BUILD_ID, executable_stack, merged_properties, note, sha1,
 };
 use crate::object::{Header, Object, Rela, Section};
-use crate::relocate::{Field, Place, apply};
+use crate::relocate::{Field, Place, RelocError, apply};
 use crate::resolve::{Definition, LinkerSymbol, SymbolRef, Symbols};
 use crate::shared::SharedLibrary;
 use crate::startup::define_script_symbols;
@@ -23,6 +23,9 @@ use crate::symtab::StringTable;
 use crate::tls::tls_calls;
 use crate::write::align_up;
 use crate::x86_64::*;
+use std::cell::OnceCell;
+use std::collections::HashSet;
+use std::sync::Arc; // Chapter 22
 
 // @listing options
 /// What the link line says besides the input files.
@@ -49,7 +52,7 @@ pub struct Options {
     pub pie: bool,
     /// The shared libraries on the link line, and `-dynamic-linker`, the
     /// program that loads them (Chapter 22).
-    pub shared: Vec<SharedLibrary>,
+    pub shared: Vec<Arc<SharedLibrary>>,
     pub interpreter: Option<String>,
     // @show
 }
@@ -101,6 +104,8 @@ pub struct Link<'a> {
     pub collected: Vec<(usize, usize)>,
     /// What the executable needs from shared libraries (Chapter 23).
     pub imports: Imports,
+    /// `forced_local`'s answer, found on first use (Chapter 25).
+    pub(crate) forced: OnceCell<HashSet<usize>>,
     // @show
 }
 // @end
@@ -196,7 +201,8 @@ impl<'a> Link<'a> {
             property,
             collected,
             imports,
-            // @show
+            forced: OnceCell::new(), // Chapter 25
+                                     // @show
         })
     }
     // @end
@@ -561,13 +567,15 @@ impl<'a> Link<'a> {
                         };
                         self.relocate_one(file, index, r, place, image)
                     } else {
-                        Err("has a field past the end of the section".into())
+                        Err(RelocError::Other(
+                            "has a field past the end of the section",
+                        ))
                     };
                     // @hide
                     // Only a value that doesn't fit is "truncated"; any other
                     // problem keeps its own words.
                     let overflow =
-                        result.as_ref().is_err_and(|e| e.starts_with("out of range"));
+                        matches!(result, Err(RelocError::OutOfRange { .. }));
                     if overflow && self.options.diagnostics {
                         problems.push(self.truncated(&mut reporter, file, index, r));
                         continue; // Chapter 19
@@ -599,9 +607,9 @@ impl<'a> Link<'a> {
         r: &Rela,
         place: Place,
         image: &mut [u8],
-    ) -> std::result::Result<(), String> {
+    ) -> std::result::Result<(), RelocError> {
         let Some(s) = self.symbol_address(file, r.symbol as usize) else {
-            return Err("refers to a section that was dropped".into());
+            return Err(RelocError::Other("refers to a section that was dropped"));
         };
         let (s, a, p) = (i128::from(s), i128::from(r.addend), i128::from(place.addr));
         // @hide
@@ -625,11 +633,10 @@ impl<'a> Link<'a> {
             R_X86_64_PC64 => Field::U64(s + a - p),
             // @hide
             R_X86_64_32 | R_X86_64_32S if self.options.pie => {
-                return Err(
-                    "can not be used when making a PIE object; recompile with \
-                            -fPIE"
-                        .into(),
-                ); // Chapter 21
+                // Chapter 21
+                return Err(RelocError::Other(
+                    "can not be used when making a PIE object; recompile with -fPIE",
+                ));
             }
             // @show
             R_X86_64_32 => Field::U32(s + a),
@@ -648,7 +655,7 @@ impl<'a> Link<'a> {
                 return self.relocate_tls(file, index, r, place, image);
             }
             // @show
-            _ => return Err("is not supported".into()),
+            _ => return Err(RelocError::Other("is not supported")),
         };
         apply(field, place, image)
     }
@@ -665,7 +672,7 @@ impl<'a> Link<'a> {
         r: &Rela,
         place: Place,
         image: &mut [u8],
-    ) -> std::result::Result<(), String> {
+    ) -> std::result::Result<(), RelocError> {
         let target = Target::of(&self.symbols, file, r.symbol as usize);
         let code = self.objects[file].data(index);
         let a = i128::from(r.addend);
@@ -794,7 +801,7 @@ fn relax(
     s: i128,
     place: Place,
     image: &mut [u8],
-) -> std::result::Result<(), String> {
+) -> std::result::Result<(), RelocError> {
     let at = place.offset as usize;
     let a = i128::from(r.addend);
     let p = i128::from(place.addr);

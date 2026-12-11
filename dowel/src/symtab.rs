@@ -181,13 +181,12 @@ impl Link<'_> {
         let walk = self.symbols.walk();
         let hash_order = |_: &[&str]| walk.clone();
         // @show
-        // @hide
-        let forced_local = self.forced_local(); // Chapter 25
-        let hash_order = |names: &[&str]| {
-            hash_order(names).into_iter().filter(|g| !forced_local.contains(g))
-        };
-        // @show
         for g in hash_order(&names) {
+            // @hide
+            if self.forced_local().contains(&g) {
+                continue; // a local, in `linker_locals` (Chapter 25)
+            }
+            // @show
             if let Some(mut symbol) = self.global_symbol(g, header_of) {
                 symbol.visibility = visibility[g];
                 table.push(symbol);
@@ -325,7 +324,7 @@ impl Link<'_> {
             });
         }
         locals.extend(self.script_symbols(header_of, true));
-        for g in self.forced_local() {
+        for &g in self.forced_local() {
             if let Some(mut symbol) = self.global_symbol(g, header_of) {
                 symbol.bind = STB_LOCAL; // Chapter 25
                 symbol.visibility = STV_DEFAULT;

@@ -5,7 +5,7 @@
 //! dowel gives each the address and section ld would.
 
 use crate::elf::*;
-use crate::layout::{BASE, Class, Layout, OutputSection, PAGE, Piece};
+use crate::layout::{Class, Layout, OutputSection, PAGE, Piece};
 use crate::object::Object;
 use crate::resolve::{LinkerSymbol, Symbols};
 use crate::write::align_up;
@@ -159,9 +159,8 @@ impl Layout {
         // @show
         let edata = self.sections.iter().rfind(in_file);
         let edata_value = edata.map_or(self.data_base, |s| s.addr + memory_size(s));
-        let base = BASE;
+        let base = self.base;
         // @hide
-        let base = base - BASE + self.base; // 0 for a PIE (Chapter 21)
         // After RELRO sections, `.` is where RELRO ends, on a page boundary
         // (DATA_SEGMENT_RELRO_END; Chapter 21's .dynamic).
         let edata_value = match edata {

@@ -210,3 +210,13 @@ fn a_linker_local_symbol() {
     assert_eq!(exe.unwrap().symbols[3].kind, STT_OBJECT);
     // @end
 }
+
+#[test]
+fn hash_order_after_the_table_grows() {
+    // 3,104 globals of its own (main, g0 to g3099 and start.o's three) and
+    // ld's script symbols make ld's table grow from 4,051 buckets to 4,093;
+    // every symbol is still in ld's order, at ld's address.
+    let ours = our_symbols("many");
+    assert_eq!(ours.iter().filter(|l| l.contains(" GLOBAL ")).count(), 3104);
+    assert_eq!(ours, ld_symbols("many"));
+}

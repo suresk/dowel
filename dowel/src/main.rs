@@ -5,6 +5,7 @@
 
 use dowel::{Link, Object, Options, link, write_executable};
 // @hide
+use dowel::elf::{ELFMAG, ET_DYN};
 use dowel::{
     AR_MAGIC, Archive, Input, SharedLibrary, load, load_dynamic, load_explained,
     trace_symbols,
@@ -78,15 +79,17 @@ fn parse_args(args: &[String]) -> Result<Args, String> {
             },
             "-y" | "--trace-symbol" => parsed.trace.push(value("-y")?),
             "-Map" => parsed.map = Some(value("-Map")?.into()),
-            name if name.starts_with("--trace-symbol=") => {
-                parsed.trace.push(name["--trace-symbol=".len()..].into())
+            a if let Some(name) = a.strip_prefix("--trace-symbol=") => {
+                parsed.trace.push(name.into())
             }
-            map if map.starts_with("-Map=") => parsed.map = Some(map[5..].into()),
+            a if let Some(map) = a.strip_prefix("-Map=") => {
+                parsed.map = Some(map.into())
+            }
             "-L" => parsed.dirs.push(value("-L")?.into()),
             "-l" => parsed.line.push(Item::Library(value("-l")?)),
-            dir if dir.starts_with("-L") => parsed.dirs.push(dir[2..].into()),
-            lib if lib.starts_with("-l") => {
-                parsed.line.push(Item::Library(lib[2..].into()))
+            a if let Some(dir) = a.strip_prefix("-L") => parsed.dirs.push(dir.into()),
+            a if let Some(lib) = a.strip_prefix("-l") => {
+                parsed.line.push(Item::Library(lib.into()))
             }
             "--start-group" | "-(" => parsed.line.push(Item::StartGroup),
             "--end-group" | "-)" => parsed.line.push(Item::EndGroup),
@@ -242,8 +245,8 @@ fn open(path: &Path) -> Result<Input, String> {
     let input = if bytes.starts_with(AR_MAGIC) {
         Archive::parse(&name, &bytes).map(Input::Archive)
     // @hide
-    } else if bytes.starts_with(b"\x7fELF") && bytes.get(16) == Some(&3) {
-        // ET_DYN: a shared library, recorded by the name it was given.
+    } else if is_shared_library(&bytes) {
+        // A shared library, recorded by the name it was given.
         SharedLibrary::parse(&name, bytes).map(Input::Shared) // Chapter 22
     } else if let Some(inputs) =
         std::str::from_utf8(&bytes).ok().and_then(dowel::script_inputs)
@@ -305,10 +308,8 @@ impl Item {
                 let read = std::fs::File::open(path)
                     .and_then(|mut f| std::io::Read::read_exact(&mut f, &mut magic));
                 // @hide
-                let shared = magic.starts_with(b"\x7fELF") && {
-                    let bytes = std::fs::read(path).unwrap_or_default();
-                    bytes.get(16) == Some(&3) // Chapter 22
-                };
+                let shared = magic.starts_with(&ELFMAG) // Chapter 22
+                    && std::fs::read(path).is_ok_and(|b| is_shared_library(&b));
                 // @show
                 read.is_ok() && magic == AR_MAGIC
                 // @hide
@@ -318,6 +319,14 @@ impl Item {
             _ => true,
         }
     }
+}
+// @end
+
+// @listing is-shared-library
+/// Whether `bytes` is a shared library: an ELF file of type `ET_DYN`, the
+/// 16-bit little-endian `e_type` at offset 16 (Chapter 22).
+fn is_shared_library(bytes: &[u8]) -> bool {
+    bytes.starts_with(&ELFMAG) && bytes.get(16..18) == Some(&ET_DYN.to_le_bytes()[..])
 }
 // @end
 

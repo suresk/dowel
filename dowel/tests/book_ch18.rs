@@ -246,3 +246,19 @@ fn musl_hello_collected() {
     }
     // @end
 }
+
+#[test]
+fn collected_code_has_no_undefined_references() {
+    // gc_undef.c's only call to `missing` is in `unused`,
+    // which --gc-sections collects; ld links it, and it exits 7.
+    assert_eq!(oracle("gc_undef.ld.exit").trim(), "7");
+    let exe = link(&program("gc_undef"), options("gc_undef")).unwrap();
+    assert_eq!(hex(&sha1(&exe)), oracle("gc_undef.ld.sha1").trim());
+    if let Some(run) = run("gc_undef", &exe) {
+        assert_eq!(run.status, 7);
+    }
+    // Without --gc-sections, the call is kept, and so is the error.
+    let options = dowel::Options::default();
+    let error = link(&program("gc_undef"), options).unwrap_err().to_string();
+    assert!(error.contains("undefined reference to `missing'"));
+}

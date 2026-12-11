@@ -38,11 +38,11 @@ fn fields_and_their_ranges() {
     apply(Field::U64(-1), at, &mut image).unwrap();
     assert_eq!(image, [0xff; 8]);
     assert_eq!(
-        apply(Field::U32(-1), at, &mut image).unwrap_err(),
+        apply(Field::U32(-1), at, &mut image).unwrap_err().to_string(),
         "out of range: -0x1 is not in [0, 0xffffffff]"
     );
     assert_eq!(
-        apply(Field::I32(0x8000_0000), at, &mut image).unwrap_err(),
+        apply(Field::I32(0x8000_0000), at, &mut image).unwrap_err().to_string(),
         "out of range: 0x80000000 is not in [-0x80000000, 0x7fffffff]"
     );
     // @end

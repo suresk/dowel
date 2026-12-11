@@ -195,3 +195,29 @@ fn the_build_id() {
     assert_eq!(our_segments("build_id"), ld_segments("build_id"));
     // @end
 }
+
+#[test]
+fn the_property_note_comes_first() {
+    // with --build-id and a GNU property note, ld 2.40 puts
+    // .note.gnu.property at 0x4001c8 and .note.gnu.build-id after it.
+    let objects = program("cet_build_id");
+    let link_ = Link::new(&objects, options("cet_build_id")).unwrap();
+    let at = |n: &str| link_.layout.output_section(n).unwrap().addr;
+    assert_eq!(
+        (at(".note.gnu.property"), at(".note.gnu.build-id")),
+        (0x4001c8, 0x4001e8)
+    );
+}
+
+#[test]
+fn a_data_segment_starts_at_its_first_section() {
+    // without RELRO, .data aligned to 8 after a 2-byte
+    // .rodata: the segment starts at .data, 0x403008, not at 0x403002.
+    let exe = link(&program("data_unaligned"), options("data_unaligned")).unwrap();
+    let ours = Object::parse("x", exe).unwrap();
+    let table = squeeze(&program_headers(&ours.segments));
+    assert!(
+        table
+            .contains("LOAD 0x002008 0x0000000000403008 0x0000000000403008 0x000008")
+    );
+}

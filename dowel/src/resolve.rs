@@ -9,6 +9,7 @@ use crate::shared::SharedLibrary;
 use crate::startup::ScriptSymbol;
 use crate::tls::only_tls_calls;
 use std::collections::HashMap;
+use std::sync::Arc; // Chapter 22
 
 // @listing symbol-ref
 /// A symbol of one input file: the file's position on the link line and the
@@ -115,7 +116,7 @@ pub struct Symbols {
     /// The shared libraries of the link, and how many of `globals` the
     /// input files mention; those after are names only a library has
     /// (Chapter 22).
-    pub libraries: Vec<SharedLibrary>,
+    pub libraries: Vec<Arc<SharedLibrary>>,
     pub regular: usize,
     // @show
 }
@@ -308,7 +309,7 @@ impl Symbols {
     /// input file defines takes the first library definition of it. Names
     /// only a library has are added too, after the others, for the copies
     /// of variables that bring their aliases along (`copies`).
-    pub fn add_shared(&mut self, libraries: Vec<SharedLibrary>) {
+    pub fn add_shared(&mut self, libraries: Vec<Arc<SharedLibrary>>) {
         self.regular = self.globals.len();
         for (library, l) in libraries.iter().enumerate() {
             for (index, s) in l.symbols.iter().enumerate().skip(l.first_global) {

@@ -8,6 +8,7 @@ use crate::error::Result;
 use crate::object::Object;
 use crate::shared::SharedLibrary;
 use std::collections::HashMap;
+use std::sync::Arc; // Chapter 22
 
 // @listing input
 /// One input on the link line.
@@ -49,7 +50,7 @@ struct Loader {
     /// Why each member was loaded, for the link map (Chapter 19).
     reasons: Vec<Reason>,
     /// The shared libraries, in link-line order (Chapter 22).
-    shared: Vec<SharedLibrary>,
+    shared: Vec<Arc<SharedLibrary>>,
     // @show
 }
 // @end
@@ -115,7 +116,7 @@ pub fn load(inputs: Vec<Input>) -> Result<Vec<Object>> {
 /// knowing how many objects came before it.
 pub fn load_dynamic(
     inputs: Vec<Input>,
-) -> Result<(Vec<Object>, Vec<SharedLibrary>, Vec<Reason>)> {
+) -> Result<(Vec<Object>, Vec<Arc<SharedLibrary>>, Vec<Reason>)> {
     let mut loader = Loader::default();
     loader.group_once(inputs)?;
     Ok((loader.objects, loader.shared, loader.reasons))
@@ -148,8 +149,8 @@ impl Loader {
             };
             new |= old.is_none() && state != State::Defined;
             // @hide
-            if state != State::Defined && !self.referrer.contains_key(&s.name) {
-                self.referrer.insert(s.name.clone(), self.objects.len());
+            if state != State::Defined {
+                self.referrer.entry(s.name.clone()).or_insert(self.objects.len());
             }
             // @show
             self.states.insert(s.name.clone(), state);
@@ -207,7 +208,7 @@ impl Loader {
             self.states.insert(s.name.clone(), State::Defined);
         }
         library.position = self.objects.len();
-        self.shared.push(library);
+        self.shared.push(Arc::new(library));
     }
 
     /// The inputs of a whole link line, in order.

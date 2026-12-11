@@ -161,16 +161,21 @@ impl Symbols {
                 names.push(g.name.clone()); // the linker's own, added last
             }
         }
-        let stands_for = |name: &str| self.index(name);
-        // @hide
-        // A versioned name (`puts@@GLIBC_2.2.5`) stands for its global; the
-        // plain name ld adds after it points to it, so stands for none.
-        let stands_for = |name: &str| match name.split_once("@@") {
-            Some((plain, _)) => stands_for(plain),
-            None if versioned.contains(name) || name.contains('@') => None,
-            None => stands_for(name),
+        let stands_for = |name: &str| {
+            // @hide
+            // A versioned name (`puts@@GLIBC_2.2.5`) stands for its global;
+            // the plain name ld adds after it points to it, so stands for
+            // none (Chapter 25).
+            let name = match name.split_once("@@") {
+                Some((plain, _)) => plain,
+                None if versioned.contains(name) || name.contains('@') => {
+                    return None;
+                }
+                None => name,
+            };
+            // @show
+            self.index(name)
         };
-        // @show
         let refs: Vec<&str> = names.iter().map(String::as_str).collect();
         let order = hash_order(&refs).into_iter();
         order.filter_map(|i| stands_for(&names[i])).collect()
@@ -184,7 +189,7 @@ impl Symbols {
 /// hidden version or a reference to another library's version, only
 /// `name@VERSION`. `versioned` collects the plain names that only point.
 fn versioned_names(
-    library: &crate::shared::SharedLibrary,
+    library: &SharedLibrary,
     seen: &mut HashSet<String>,
     names: &mut Vec<String>,
     versioned: &mut HashSet<String>,
@@ -294,6 +299,7 @@ fn addresses_taken(objects: &[Object], symbols: &Symbols) -> HashSet<usize> {
     taken
 }
 
+// @listing words
 /// How many 64-bit words of the kept sections hold the address of a name
 /// a library defines (and the executable has no copy of): each needs an
 /// `R_X86_64_64` relocation in `.rela.dyn`.
@@ -320,6 +326,7 @@ fn words(
     }
     count
 }
+// @end
 
 // @listing copies
 /// The copies the variables in `wanted` need, in the order of `walk`: one
@@ -488,23 +495,27 @@ impl Imports {
         let dynamic = dynamic_globals(symbols, &copies, got);
         // Names the executable doesn't define come first; then those it
         // does, which .gnu.hash finds, by bucket.
+        // @hide
+        // Functions whose address is their PLT entry's (Chapter 24).
+        let canonical =
+            if pie { HashSet::new() } else { addresses_taken(objects, symbols) };
+        // @show
         let defined = |g: usize| {
+            // @hide
+            if canonical.contains(&g) {
+                return true; // its address is here (Chapter 24)
+            }
+            // @show
+            // @hide
+            if plt_got.contains(&g) && !symbols.libraries.is_empty() {
+                return true; // served by .plt.got, so GNU ld finds (Chapter 25)
+            }
+            // @show
             !matches!(
                 symbols.globals[g].definition,
                 Definition::Shared(_) | Definition::Undefined
             ) || copy_of.contains_key(&g)
         };
-        // @hide
-        // So, GNU ld finds, is a name served by `.plt.got` (Chapter 25).
-        let in_plt_got =
-            |g: usize| plt_got.contains(&g) && !symbols.libraries.is_empty();
-        let defined = |g: usize| defined(g) || in_plt_got(g);
-        // A function whose address is its PLT entry's is defined here too
-        // (Chapter 24).
-        let canonical =
-            if pie { HashSet::new() } else { addresses_taken(objects, symbols) };
-        let defined = |g: usize| defined(g) || canonical.contains(&g);
-        // @show
         let all: Vec<usize> = walk.iter().copied().filter(|&g| dynamic[g]).collect();
         let mut dynsyms: Vec<usize> =
             all.iter().copied().filter(|&g| !defined(g)).collect();
@@ -557,6 +568,7 @@ impl Imports {
     }
     // @end
 
+    // @listing imports-accessors
     /// The PLT entry of `globals[g]`, if it has one.
     pub fn plt_entry(&self, g: usize) -> Option<usize> {
         self.plt_of.get(&g).copied()
@@ -597,6 +609,7 @@ impl Imports {
     pub fn dynsym_index(&self, g: usize) -> Option<usize> {
         self.dynsyms.iter().position(|&d| d == g).map(|i| i + 1)
     }
+    // @end
 }
 
 // @listing version-needs
@@ -1012,8 +1025,13 @@ impl Link<'_> {
 
     /// The hidden globals that GNU ld makes local in a dynamic link: those
     /// defined here and called through `R_X86_64_PLT32`, which it makes
-    /// dynamic before it finds it must hide them (Chapter 25).
-    pub(crate) fn forced_local(&self) -> HashSet<usize> {
+    /// dynamic before it finds it must hide them (Chapter 25). The scan
+    /// runs once; later calls return its answer.
+    pub(crate) fn forced_local(&self) -> &HashSet<usize> {
+        self.forced.get_or_init(|| self.find_forced_local())
+    }
+
+    fn find_forced_local(&self) -> HashSet<usize> {
         let mut out = HashSet::new();
         if self.symbols.libraries.is_empty() {
             return out;

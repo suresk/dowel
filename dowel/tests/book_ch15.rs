@@ -156,3 +156,53 @@ fn whole_files_as_ld_writes_them() {
     assert!(!differ.iter().any(|n| same.contains(n)));
     // @end
 }
+
+#[test]
+fn old_constructors_go_to_init_array() {
+    // .ctors.65434 sorts as priority 101, before
+    // .init_array.00150; plain .ctors follows, in .init_array of type
+    // INIT_ARRAY with entries of 8 bytes.
+    let objects = program("oldctors");
+    let link_ = Link::new(&objects, options("oldctors")).unwrap();
+    let array = link_.layout.output_section(".init_array").unwrap();
+    assert_eq!((array.size, array.kind, array.entsize), (0x18, 14, 8));
+    assert!(link_.layout.output_section(".ctors").is_none());
+    assert_eq!(oracle("oldctors.ld.stdout"), "bxd\n");
+    let exe = link(&program("oldctors"), options("oldctors")).unwrap();
+    if let Some(run) = run("oldctors", &exe) {
+        assert_eq!((run.status, &run.stdout[..]), (4, &b"bxd\n"[..]));
+    }
+}
+
+#[test]
+fn rela_iplt_bounds_after_the_headers() {
+    // with no .rela.iplt, ld defines its bounds where it would
+    // be, at the end of the headers (0x400120), in the section after them.
+    let exe = link(&program("rela_iplt"), options("rela_iplt")).unwrap();
+    let symbols = Object::parse("x", exe).unwrap().symbol_table();
+    let line = squeeze(&symbols);
+    assert!(
+        line.contains("0000000000400120 0 NOTYPE LOCAL DEFAULT 1 __rela_iplt_start")
+    );
+}
+
+#[test]
+fn an_input_defining_end_keeps_it() {
+    // A deliberate difference: GNU ld's script assigns `_end`
+    // over the input's definition (its program reads the zero after .data
+    // and exits 5); dowel, like lld 14, keeps the input's `_end` (exit 11).
+    assert_eq!(oracle("defines_end.ld.exit").trim(), "5");
+    let objects = program("defines_end");
+    let link_ = Link::new(&objects, options("defines_end")).unwrap();
+    let data = link_.layout.output_section(".data").unwrap();
+    let exe = link(&objects, options("defines_end")).unwrap();
+    let symbols = squeeze(&Object::parse("x", exe.clone()).unwrap().symbol_table());
+    let ld = squeeze(&oracle("defines_end.ld.readelf"));
+    // ld: `_end` at the end of .data (0x403008), keeping the input's size.
+    assert!(ld.contains("0000000000403008 4 OBJECT GLOBAL DEFAULT 5 _end"));
+    let ours = format!("{:016x} 4 OBJECT GLOBAL DEFAULT 5 _end", data.addr);
+    assert!(symbols.contains(&ours), "{symbols}");
+    if let Some(run) = run("defines_end", &exe) {
+        assert_eq!(run.status, 11);
+    }
+}

@@ -480,21 +480,17 @@ impl Link<'_> {
         let section = frames.section(file, index).filter(|s| !s.opaque)?;
         let data = self.objects[file].data(index);
         let start = |f: usize, i: usize| {
-            out.pieces.iter().find_map(|&(p, at)| {
-                (p == Piece::Input { file: f, index: i }).then_some(at)
-            })
+            let piece = Piece::Input { file: f, index: i };
+            // @hide
+            // The PLT's entries, which the linker made (Chapter 24).
+            let piece = match (f, i) {
+                (MADE, 0) => Piece::Made(Made::PltEhFrame),
+                (MADE, _) => Piece::Made(Made::PltGotEhFrame),
+                _ => piece,
+            };
+            // @show
+            out.pieces.iter().find_map(|&(p, at)| (p == piece).then_some(at))
         };
-        // @hide
-        // The PLT's entries, which the linker made (Chapter 24).
-        let made = |i: usize| {
-            let made = if i == 0 { Made::PltEhFrame } else { Made::PltGotEhFrame };
-            out.pieces
-                .iter()
-                .find_map(|&(p, at)| (p == Piece::Made(made)).then_some(at))
-        };
-        let start =
-            |f: usize, i: usize| if f == MADE { made(i) } else { start(f, i) };
-        // @show
         let here = start(file, index).expect("placed in out");
         let next = out.pieces.iter().map(|&(_, at)| at).find(|&at| at > here);
         let gap = next.map_or(0, |next| next - (here + section.size));

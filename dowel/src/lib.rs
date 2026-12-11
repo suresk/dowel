@@ -54,7 +54,7 @@ pub use notes::{
 pub use object::{Header, Object, Rela, Section, Segment, Symbol, string_at};
 pub use plt::{plt_entry, plt_header};
 pub use reader::{Reader, slice};
-pub use relocate::{Field, Place, apply};
+pub use relocate::{Field, Place, RelocError, apply};
 pub use resolve::{Definition, Global, LinkerSymbol, SymbolRef, Symbols};
 pub use runner::{DOCKER_IMAGE, Run, Runner, TOOLS_IMAGE, write_executable};
 pub use script::{ScriptInput, script_inputs};

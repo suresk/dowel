@@ -7,7 +7,7 @@ use crate::elf::*;
 use crate::layout::{Layout, OutputSection};
 use crate::link::Link;
 use crate::object::{Object, Rela, Symbol};
-use crate::relocate::{Field, Place, apply};
+use crate::relocate::{Field, Place, RelocError, apply};
 pub use crate::startup::{is_tls_bss, memory_size};
 use crate::write::align_up;
 use crate::x86_64::*;
@@ -183,9 +183,11 @@ pub fn only_tls_calls(object: &Object, index: usize) -> bool {
 impl Link<'_> {
     // @listing thread-pointer
     /// The TLS template, or why a TLS relocation can't be applied.
-    pub(crate) fn tls(&self) -> std::result::Result<TlsSegment, String> {
+    pub(crate) fn tls(&self) -> std::result::Result<TlsSegment, RelocError> {
         let tls = self.layout.tls_segment();
-        tls.ok_or_else(|| "refers to thread-local storage, but there is none".into())
+        tls.ok_or(RelocError::Other(
+            "refers to thread-local storage, but there is none",
+        ))
     }
     // @end
 
@@ -213,10 +215,12 @@ impl Link<'_> {
         r: &Rela,
         place: Place,
         image: &mut [u8],
-    ) -> std::result::Result<(), String> {
+    ) -> std::result::Result<(), RelocError> {
         let code = self.objects[file].data(index);
         let Some(relaxation) = tls_relaxation(r, code) else {
-            return Err("is in an instruction sequence dowel can't relax".into());
+            return Err(RelocError::Other(
+                "is in an instruction sequence dowel can't relax",
+            ));
         };
         let s = self.symbol_address(file, r.symbol as usize);
         let tpoff = self.tls()?.tpoff(s.expect("a TLS symbol is in a section"));
